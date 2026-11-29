@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://cpss71jjrhjbd"]
+
+[ext_resource type="Script" uid="uid://da1h46tipo8di" path="res://scripts/scenes/dialog_box.gd" id="1_xvd2c"]
+
+[node name="dialog_box" type="Node2D" unique_id=1108436449]
+script = ExtResource("1_xvd2c")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=256476538]
+
+[node name="dialog" type="Panel" parent="CanvasLayer" unique_id=1687239958]
+offset_left = 120.0
+offset_top = 552.0
+offset_right = 1152.0
+offset_bottom = 720.0
+size_flags_horizontal = 8
+
+[node name="dialog_text" type="RichTextLabel" parent="CanvasLayer/dialog" unique_id=547499060]
+layout_mode = 0
+offset_right = 1000.0
+offset_bottom = 150.0
+bbcode_enabled = true
+text = "[i]Du texte[/i]"
+
+[node name="next_button" type="Button" parent="CanvasLayer/dialog" unique_id=110834032]
+layout_mode = 0
+offset_left = 920.0
+offset_top = 130.0
+offset_right = 986.0
+offset_bottom = 161.0
+text = "Suivant"
