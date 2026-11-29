@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cpss71jjrhjbd"]
 
 [ext_resource type="Script" uid="uid://da1h46tipo8di" path="res://scripts/scenes/dialog_box.gd" id="1_xvd2c"]
+[ext_resource type="FontFile" uid="uid://e5gmwjqburfp" path="res://assets/fonts/Isometra-Regular.ttf" id="2_tihiy"]
 
 [node name="dialog_box" type="Node2D" unique_id=1108436449]
 script = ExtResource("1_xvd2c")
@@ -18,8 +19,8 @@ size_flags_horizontal = 8
 layout_mode = 0
 offset_right = 1000.0
 offset_bottom = 150.0
+theme_override_fonts/bold_font = ExtResource("2_tihiy")
 bbcode_enabled = true
-text = "[i]Du texte[/i]"
 
 [node name="next_button" type="Button" parent="CanvasLayer/dialog" unique_id=110834032]
 layout_mode = 0
