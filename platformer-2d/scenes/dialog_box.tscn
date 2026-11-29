@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://da1h46tipo8di" path="res://scripts/scenes/dialog_box.gd" id="1_xvd2c"]
 [ext_resource type="FontFile" uid="uid://e5gmwjqburfp" path="res://assets/fonts/Isometra-Regular.ttf" id="2_tihiy"]
+[ext_resource type="AudioStream" uid="uid://crfjac4688cpo" path="res://assets/sounds/menu/metal_click.mp3" id="3_df88m"]
 
 [node name="dialog_box" type="Node2D" unique_id=1108436449]
 script = ExtResource("1_xvd2c")
@@ -29,3 +30,8 @@ offset_top = 130.0
 offset_right = 986.0
 offset_bottom = 161.0
 text = "Suivant"
+
+[node name="next_button_clicked" type="AudioStreamPlayer" parent="CanvasLayer/dialog" unique_id=1760119737]
+stream = ExtResource("3_df88m")
+
+[connection signal="pressed" from="CanvasLayer/dialog/next_button" to="." method="_on_next_button_pressed"]
