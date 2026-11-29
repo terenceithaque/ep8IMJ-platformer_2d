@@ -34,4 +34,9 @@ text = "Suivant"
 [node name="next_button_clicked" type="AudioStreamPlayer" parent="CanvasLayer/dialog" unique_id=1760119737]
 stream = ExtResource("3_df88m")
 
+[node name="update_text_timer" type="Timer" parent="." unique_id=1826890783]
+wait_time = 0.15
+autostart = true
+
 [connection signal="pressed" from="CanvasLayer/dialog/next_button" to="." method="_on_next_button_pressed"]
+[connection signal="timeout" from="update_text_timer" to="." method="_on_update_text_timer_timeout"]

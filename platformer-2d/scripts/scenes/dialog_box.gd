@@ -5,26 +5,72 @@ extends Node2D
 
 var speaker = "Personnage" # Nom du personnage parlant dans la boîte de dialogue
 
-var dialog_text = "Du texte" # Texte du dialogue
+var dialog_text = """Merci mon sauveur ! Voici de quoi te remercier.""" # Texte du dialogue
+var written_text = "" # Partie du texte écrite dans la boîte de dialogue
+
+@onready var next_button = $CanvasLayer/dialog/next_button
+var can_click_next = false
+
+var dialog_content := ""
+
+var head_elements : PackedStringArray # Éléments de tête de la boîte de dialogue, qui ne sont pas affectés par l'écriture progressive des lettres
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	set_speaker_name("Princesse Cheap")
-	set_dialog_text("""Merci mon sauveur !\nVoici de quoi te remercier.""")
-
+	
+	next_button.visible = false
 
 func set_speaker_name(speaker_name:String="Personnage") -> void: ## Définit le nom du personnage affiché en haut à gauche de la boîte de dialogue
 	speaker = speaker_name
 	dialog_label.push_paragraph(HORIZONTAL_ALIGNMENT_LEFT)
-	dialog_label.append_text("[b]" + speaker + "[/b]")
+	
+	var displayed_name = "[b]" + speaker + "[/b]\n"
+	dialog_label.append_text(displayed_name)
+	dialog_content = displayed_name
 	dialog_label.add_hr()
+	
+	print("Texte de la boîte de dialogue :", dialog_content)
+	head_elements.append(displayed_name)
 
-func set_dialog_text(text:String="Du texte") -> void: ## Définit le texte du dialogue, affiché en-dessous du nom du personnage.
-	dialog_label.push_paragraph(HORIZONTAL_ALIGNMENT_LEFT)
-	dialog_label.append_text("[i]" + text + "[/i]")
+func set_dialog_text(text:String) -> void: ## Définit le texte du dialogue, affiché en-dessous du nom du personnage.
+	dialog_text = text
 
+func write_next_letter() -> void: ## Écrit la prochaine lettre du texte du dialogue dans la boîte.
+	
+	var paragraphs = dialog_label.get_parsed_text().split("\n")
+	print(paragraphs)
+
+	
+	if len(written_text) == 0:
+		dialog_label.push_paragraph(HORIZONTAL_ALIGNMENT_LEFT)
+		var next_letter = dialog_text[0]
+		written_text += next_letter
+	
+	elif len(written_text) < len(dialog_text):
+		dialog_label.push_paragraph(HORIZONTAL_ALIGNMENT_LEFT)
+		var next_letter = dialog_text[len(written_text)]
+		written_text += next_letter
+	
+	else:
+		can_click_next = true
+	
+	print("Dernier paragraphe : ", type_string(typeof(paragraphs[-1])))
+	paragraphs[-1] = written_text
+	dialog_label.text = "\n".join(paragraphs)
+
+
+func _process(delta: float) -> void:
+	print(dialog_label.get_parsed_text())
+	
+	if can_click_next:
+		next_button.visible = true
 
 func _on_next_button_pressed() -> void:
 	$CanvasLayer/dialog.visible = false
 	next_button_clicked_sound.play()
 	
+
+
+func _on_update_text_timer_timeout() -> void:
+	write_next_letter()

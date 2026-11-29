@@ -122,4 +122,8 @@ func _on_child_entered_tree(node: Node) -> void:
 		print("Food : ", food)
 	
 	elif "projectile" in node.name:
-		node.add_collision_exception_with($canvas/TileMap)
+		
+		for coin in coins:
+			node.add_collision_exception_with(coin)
+			
+		#node.add_collision_exception_with($canvas/TileMap)
