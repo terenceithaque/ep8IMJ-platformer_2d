@@ -34,6 +34,7 @@ var invincible = false
 func _ready():
 	$sprite.play("idle")
 	$loot.visible = false
+	$loot/collision_shape.disabled = true
 
 
 func serialize_data() -> Dictionary: ## Regroupe les données du goblin dans un dictionnaire utilisable pour une sauvegarde
@@ -62,19 +63,10 @@ func is_player_colliding() -> bool: ## Renvoie True si le joueur est en collisio
 	
 	return false
 
-func loots() -> void: ## Tire le score de probabilité qu'une pomme apparaisse, et fait apparaître une pomme si ce score est favorable.
-	var score = randf() # Tirer une valeur aléatoire entre 0 et 1
-	print("Score de loot : ", score)
-	#if score >= (1 - loot_chances):
-		# Faire apparaître une pomme
+func loots() -> void: ## Fait apparaître la pomme lâchée par le goblin.
 		
-	print("Visibilité du goblin : ", visible)
 	$loot.global_position = latest_ground_position
-	await move_loot()	
-	#get_parent().add_child($loot)
-	"""print("Loot : ", $loot)
-	print("Position globale du loot : ", $loot.global_position)
-	print("Position du loot : ", $loot.position)"""
+	await move_loot()
 
 
 func move_loot(): ## Re-parente le loot du goblin quand la frame physique suivante est terminée
@@ -156,6 +148,9 @@ func is_void_close(): ## Renvoie true si le vide est près du squelette, false s
 func _process(delta: float) -> void:
 	
 	print("Animation du goblin : ", $sprite.animation)
+	
+	if name == "goblin2":
+		print("Position du loot : ", $loot.position)
 	if not is_on_floor():
 		fall(delta)
 	

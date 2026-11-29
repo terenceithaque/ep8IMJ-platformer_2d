@@ -349,10 +349,10 @@ position = Vector2(6164, 2932)
 position = Vector2(391, 3427)
 
 [node name="goblin2" parent="." unique_id=990797049 groups=["enemies", "save"] instance=ExtResource("7_fkk1g")]
-position = Vector2(1795, 3385)
+position = Vector2(1888, 3414)
 
 [node name="goblin3" parent="." unique_id=988961136 groups=["enemies", "save"] instance=ExtResource("7_fkk1g")]
-position = Vector2(2756, 3034)
+position = Vector2(2769, 3059)
 
 [node name="goblin4" parent="." unique_id=361362138 groups=["enemies", "save"] instance=ExtResource("7_fkk1g")]
 position = Vector2(4178, 2942)

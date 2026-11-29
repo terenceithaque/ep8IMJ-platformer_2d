@@ -62,6 +62,7 @@ func _process(delta:float) -> void:
 				print("Position de la nourriture : ", feeding.position)
 				print("Masque de collision de la nourriture : ", feeding.collision_mask)
 				print("Couche de collision de la nourriture : ", feeding.collision_layer)
+				print("Nourriture visible : ", feeding.visible)
 				
 				if $player.get_collision() == feeding.name:
 					feeding.play_bite_sound()
@@ -112,7 +113,13 @@ func _process(delta:float) -> void:
 
 func _on_child_entered_tree(node: Node) -> void:
 	
+	print("Nom du noeud enfant entré : ", node.name)
 	if "loot" in node.name:
+		var collision_shape = node.get_child(1)
+		collision_shape.disabled = false
 		node.visible = true
 		node.add_to_group("food")
 		print("Food : ", food)
+	
+	elif "projectile" in node.name:
+		node.add_collision_exception_with($canvas/TileMap)

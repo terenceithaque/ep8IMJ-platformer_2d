@@ -118,8 +118,10 @@ Ben Dunkle (police de caractères "Isometra Regular", Google Fonts)
 Human Antagonist (musique de niveau, OpenGameArt.org)
 Snabisch (musique de niveau, OpenGameArt.org)
 CleytonKauffman (musique des crédits, OpenGameArt.org)
+Matthew Pablo (musique du boss final, OpenGameArt.org)
 Spring Spring (wingboots, OpenGameArt.org)
 greengiant67 (Blue projectile, OpenGameArt.org)
+laetissima (OpenGameArt.org)
 
 -- Sons --
 Ogrebane (sons des monstres, OpenGameArt.org)
