@@ -7,6 +7,7 @@ var speaker = "Personnage" # Nom du personnage parlant dans la boîte de dialogu
 
 var dialog_text = """Merci mon sauveur ! Voici de quoi te remercier.""" # Texte du dialogue
 var written_text = "" # Partie du texte écrite dans la boîte de dialogue
+var current_letter_index = 0
 
 @onready var next_button = $CanvasLayer/dialog/next_button
 var can_click_next = false
@@ -42,17 +43,16 @@ func write_next_letter() -> void: ## Écrit la prochaine lettre du texte du dial
 	print(paragraphs)
 
 	
-	if len(written_text) == 0:
+	if current_letter_index < len(dialog_text) - 1:
 		dialog_label.push_paragraph(HORIZONTAL_ALIGNMENT_LEFT)
-		var next_letter = dialog_text[0]
+		var next_letter = dialog_text[current_letter_index]
 		written_text += next_letter
-	
-	elif len(written_text) < len(dialog_text):
-		dialog_label.push_paragraph(HORIZONTAL_ALIGNMENT_LEFT)
-		var next_letter = dialog_text[len(written_text)]
-		written_text += next_letter
+		current_letter_index += 1
 	
 	else:
+		if not written_text.begins_with("[i]") and not written_text.ends_with("[/i]"):
+			written_text = "[i]" + written_text + "[/i]"
+			
 		can_click_next = true
 	
 	print("Dernier paragraphe : ", type_string(typeof(paragraphs[-1])))
