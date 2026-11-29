@@ -45,6 +45,11 @@ func write_next_letter() -> void: ## Écrit la prochaine lettre du texte du dial
 	
 	if not stop_writing:
 		var paragraphs = dialog_label.get_parsed_text().split("\n")
+		var speaker_paragraph = paragraphs[0]
+		if not speaker_paragraph.begins_with("[b]") and not speaker_paragraph.ends_with("[/b]"):
+			speaker_paragraph = "[b]" + speaker_paragraph + "[/b]"
+			print("Paragraphe du personnage : ", speaker_paragraph)
+			paragraphs[0] = speaker_paragraph
 		#print(paragraphs)
 
 		

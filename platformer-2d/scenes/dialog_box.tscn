@@ -38,7 +38,7 @@ text = "Suivant"
 stream = ExtResource("3_df88m")
 
 [node name="update_text_timer" type="Timer" parent="." unique_id=1826890783]
-wait_time = 0.15
+wait_time = 0.05
 autostart = true
 
 [connection signal="mouse_entered" from="CanvasLayer/dialog" to="." method="_on_dialog_mouse_entered"]
