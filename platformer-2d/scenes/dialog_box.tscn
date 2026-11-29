@@ -15,11 +15,14 @@ offset_top = 552.0
 offset_right = 1152.0
 offset_bottom = 720.0
 size_flags_horizontal = 8
+focus_mode = 2
 
 [node name="dialog_text" type="RichTextLabel" parent="CanvasLayer/dialog" unique_id=547499060]
 layout_mode = 0
 offset_right = 1000.0
 offset_bottom = 150.0
+focus_mode = 0
+mouse_filter = 2
 theme_override_fonts/bold_font = ExtResource("2_tihiy")
 bbcode_enabled = true
 
@@ -38,5 +41,7 @@ stream = ExtResource("3_df88m")
 wait_time = 0.15
 autostart = true
 
+[connection signal="mouse_entered" from="CanvasLayer/dialog" to="." method="_on_dialog_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/dialog" to="." method="_on_dialog_mouse_exited"]
 [connection signal="pressed" from="CanvasLayer/dialog/next_button" to="." method="_on_next_button_pressed"]
 [connection signal="timeout" from="update_text_timer" to="." method="_on_update_text_timer_timeout"]
