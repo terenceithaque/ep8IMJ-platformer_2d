@@ -4,9 +4,9 @@ extends Node2D
 @onready var dialog_text_label = $CanvasLayer/dialog/dialog_text
 @onready var next_button_clicked_sound = $CanvasLayer/dialog/next_button_clicked
 
-var speaker = "Personnage" # Nom du personnage parlant dans la boîte de dialogue
+var speaker = "" # Nom du personnage parlant dans la boîte de dialogue
 
-var dialog_text = """Merci mon sauveur ! Voici de quoi te remercier comme il se doit.""" # Texte du dialogue
+var dialog_text = "" # Texte du dialogue
 var written_text = "" # Partie du texte écrite dans la boîte de dialogue
 var current_letter_index = 0
 
@@ -23,11 +23,12 @@ var head_elements : PackedStringArray # Éléments de tête de la boîte de dial
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	$CanvasLayer/dialog.grab_click_focus()
-	set_speaker_name("Princesse Cheap")
 	
 	next_button.visible = false
 
 func set_speaker_name(speaker_name:String="Personnage") -> void: ## Définit le nom du personnage affiché en haut à gauche de la boîte de dialogue
+	
+	print("Nom du personnage parlant : ", speaker_name)
 	speaker = speaker_name
 	dialog_head_label.push_paragraph(HORIZONTAL_ALIGNMENT_LEFT)
 	
@@ -36,7 +37,7 @@ func set_speaker_name(speaker_name:String="Personnage") -> void: ## Définit le 
 	dialog_content = displayed_name
 	dialog_head_label.add_hr()
 	
-	print("Texte de la boîte de dialogue :", dialog_content)
+	print("Texte de la tête de boîte de dialogue : ", dialog_head_label.text)
 	head_elements.append(displayed_name)
 
 func set_dialog_text(text:String) -> void: ## Définit le texte du dialogue, affiché en-dessous du nom du personnage.

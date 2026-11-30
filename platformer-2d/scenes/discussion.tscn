@@ -1,3 +1,6 @@
 [gd_scene format=3 uid="uid://bv0y1tuhuvmig"]
 
+[ext_resource type="Script" uid="uid://cogl3bx85ejfv" path="res://scripts/scenes/discussion.gd" id="1_42y1w"]
+
 [node name="discussion" type="Node2D" unique_id=188251419]
+script = ExtResource("1_42y1w")
