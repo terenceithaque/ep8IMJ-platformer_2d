@@ -32,7 +32,7 @@ func set_speaker_name(speaker_name:String="Personnage") -> void: ## Définit le 
 	dialog_head_label.push_paragraph(HORIZONTAL_ALIGNMENT_LEFT)
 	
 	var displayed_name = "[b]" + speaker + "[/b]\n"
-	dialog_head_label.append_text(displayed_name)
+	dialog_head_label.text = displayed_name
 	dialog_content = displayed_name
 	dialog_head_label.add_hr()
 	
