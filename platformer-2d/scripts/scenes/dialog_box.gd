@@ -1,11 +1,12 @@
 extends Node2D
 
-@onready var dialog_label = $CanvasLayer/dialog/dialog_text
+@onready var dialog_head_label = $CanvasLayer/dialog/dialog_head
+@onready var dialog_text_label = $CanvasLayer/dialog/dialog_text
 @onready var next_button_clicked_sound = $CanvasLayer/dialog/next_button_clicked
 
 var speaker = "Personnage" # Nom du personnage parlant dans la boîte de dialogue
 
-var dialog_text = """Merci mon sauveur ! Voici de quoi te remercier.""" # Texte du dialogue
+var dialog_text = """Merci mon sauveur ! Voici de quoi te remercier comme il se doit.""" # Texte du dialogue
 var written_text = "" # Partie du texte écrite dans la boîte de dialogue
 var current_letter_index = 0
 
@@ -28,12 +29,12 @@ func _ready() -> void:
 
 func set_speaker_name(speaker_name:String="Personnage") -> void: ## Définit le nom du personnage affiché en haut à gauche de la boîte de dialogue
 	speaker = speaker_name
-	dialog_label.push_paragraph(HORIZONTAL_ALIGNMENT_LEFT)
+	dialog_head_label.push_paragraph(HORIZONTAL_ALIGNMENT_LEFT)
 	
 	var displayed_name = "[b]" + speaker + "[/b]\n"
-	dialog_label.append_text(displayed_name)
+	dialog_head_label.append_text(displayed_name)
 	dialog_content = displayed_name
-	dialog_label.add_hr()
+	dialog_head_label.add_hr()
 	
 	print("Texte de la boîte de dialogue :", dialog_content)
 	head_elements.append(displayed_name)
@@ -44,17 +45,10 @@ func set_dialog_text(text:String) -> void: ## Définit le texte du dialogue, aff
 func write_next_letter() -> void: ## Écrit la prochaine lettre du texte du dialogue dans la boîte.
 	
 	if not stop_writing:
-		var paragraphs = dialog_label.get_parsed_text().split("\n")
-		var speaker_paragraph = paragraphs[0]
-		if not speaker_paragraph.begins_with("[b]") and not speaker_paragraph.ends_with("[/b]"):
-			speaker_paragraph = "[b]" + speaker_paragraph + "[/b]"
-			print("Paragraphe du personnage : ", speaker_paragraph)
-			paragraphs[0] = speaker_paragraph
-		#print(paragraphs)
-
+		var paragraphs = dialog_text_label.get_parsed_text().split("\n")
 		
 		if current_letter_index < len(dialog_text) - 1:
-			dialog_label.push_paragraph(HORIZONTAL_ALIGNMENT_LEFT)
+			dialog_text_label.push_paragraph(HORIZONTAL_ALIGNMENT_LEFT)
 			var next_letter = dialog_text[current_letter_index]
 			written_text += next_letter
 			current_letter_index += 1
@@ -67,18 +61,21 @@ func write_next_letter() -> void: ## Écrit la prochaine lettre du texte du dial
 		
 		#print("Dernier paragraphe : ", type_string(typeof(paragraphs[-1])))
 		paragraphs[-1] = written_text
-		dialog_label.text = "\n".join(paragraphs)
+		dialog_text_label.text = "\n".join(paragraphs)
 
 
 func _process(delta: float) -> void:
-	#print(dialog_label.get_parsed_text())
+	#print(dialog_text_label.get_parsed_text())
 	
 	print("is_focused : ", is_focused)
 	print("Action passer_dialogue pressée : ", Input.is_action_pressed("passer_dialogue"))
 	if Input.is_action_pressed("passer_dialogue") and is_focused:
 		print("Le joueur a cliqué dans la boîte de dialogue")
 		written_text = dialog_text
-		dialog_label.text = written_text
+		if not written_text.begins_with("[i]") and not written_text.ends_with("[/i]"):
+				written_text = "[i]" + written_text + "[/i]"
+		
+		dialog_text_label.text = written_text
 		can_click_next = true
 		stop_writing = true
 		

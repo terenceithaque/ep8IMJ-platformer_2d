@@ -17,8 +17,17 @@ offset_bottom = 720.0
 size_flags_horizontal = 8
 focus_mode = 2
 
+[node name="dialog_head" type="RichTextLabel" parent="CanvasLayer/dialog" unique_id=964391795]
+layout_mode = 0
+offset_right = 1008.0
+offset_bottom = 40.0
+theme_override_fonts/bold_font = ExtResource("2_tihiy")
+bbcode_enabled = true
+scroll_active = false
+
 [node name="dialog_text" type="RichTextLabel" parent="CanvasLayer/dialog" unique_id=547499060]
 layout_mode = 0
+offset_top = 56.0
 offset_right = 1000.0
 offset_bottom = 150.0
 focus_mode = 0
