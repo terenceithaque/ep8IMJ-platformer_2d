@@ -10,9 +10,9 @@ var screen_height = ProjectSettings.get_setting("display/window/size/viewport_he
 @onready var food = get_tree().get_nodes_in_group("food")
 
 var tutorials = {
-	"Ramasser des pièces" : "Ramassez les pièces et collectez-en jusqu'à ce que votre jauge soit remplie. Une fois cela fait, appuyez sur Entrée pour lancer un projectile.",
-	"Se battre" : "Appuyez sur H pour vous battre contre le squelette. Votre jauge de vie est visible en haut à gauche, les ennemis pouvant également vous blesser.",
-	"Se soigner" : "Vous pourrez ramasser des pommes sur votre chemin. Consommez-les pour regagner de la vie"
+	"Ramasser des pièces" : "Ramassez les pièces et collectez-en jusqu'à ce que votre jauge soit remplie. Une fois cela fait, appuyez sur [b]Entrée[/b] pour lancer [b]un projectile[/b].",
+	"Se battre" : "Appuyez sur [b]H[/b] pour vous battre contre le squelette. Votre jauge de vie est visible en haut à gauche, les ennemis pouvant également vous blesser.",
+	"Se soigner" : "Vous pourrez ramasser des [b]pommes[/b] sur votre chemin. Consommez-les pour regagner de la vie"
 }
 
 func _ready() -> void:
@@ -22,7 +22,8 @@ func _ready() -> void:
 	
 	for tutorial_title in tutorials:
 		$tutorial.add_dialog(tutorial_title, tutorials.get(tutorial_title))
-		
+	
+	$player.set_pause(false)
 	var camera = get_node("player/Camera2D")
 	camera.limit_left = -400.0
 	camera.limit_top = -1500.0
@@ -69,11 +70,12 @@ func _process(delta:float) -> void:
 	
 	var player_projectiles = $player.get_active_projectiles()
 	
-	if not $tutorial.completed:
-		$player.paused = true
+	if is_instance_valid($tutorial):
+		if $tutorial.completed:
+			$player.set_pause()
+			$tutorial.completed = false
+			$tutorial.queue_free()
 	
-	else:
-		$player.paused = false
 	
 	if $player.is_out_of_screen():
 		#print("Le joueur est sorti de l'écran")
@@ -87,6 +89,8 @@ func _process(delta:float) -> void:
 	if not $player.paused:
 		if has_node("skeleton"):
 			
+			$skeleton/change_direction_timer.paused = false
+				
 			if not $skeleton.is_processing():
 				$skeleton.set_process(true)
 				
@@ -147,6 +151,7 @@ func _process(delta:float) -> void:
 	else:
 		if has_node("skeleton"):
 			$skeleton.set_process(false)
+			$skeleton/change_direction_timer.stop()
 		
 		for coin in coins:
 			coin.set_process(false)

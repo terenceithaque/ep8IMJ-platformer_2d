@@ -269,16 +269,20 @@ func jump(delta : float) -> void:
 	move_and_slide()
 
 
-func set_pause(): ## Active ou désactive la pause selon son état actuel
+func set_pause(show_menu:bool=true): ## Active ou désactive la pause selon son état actuel
 	
 	if not paused:
 		paused = true
-		pause_menu.visible = true
+		
+		if show_menu:
+			pause_menu.visible = true
 	
 	else:
 		paused = false
 		
 		pause_menu.visible = false
+	
+	print("État de la pause : ", paused)
 
 # Fonction qui fait tomber le joueur
 func fall(delta : float) -> void:

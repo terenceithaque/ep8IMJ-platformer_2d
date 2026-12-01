@@ -12,13 +12,15 @@ var screen_height = ProjectSettings.get_setting("display/window/size/viewport_he
 @onready var initial_player_position = $player.position
 
 var tutorials = {
-	"Se déplacer" : "Utilisez les touches Q et D (ou flèche gauche / flèche droite) pour déplacer votre samuraï à gauche et à droite.",
-	"Sauter" : "Appuyez sur Espace pour sauter afin d'atteindre d'autres plateformes",
-	"Courir" : "Maintenez Ctrl tout en vous déplaçant pour courir. La course augmente la hauteur de vos sauts."
+	"Se déplacer" : "Utilisez les touches [b]Q[/b] et [b]D[/b] (ou flèche gauche / flèche droite) pour déplacer votre samuraï à gauche et à droite.",
+	"Sauter" : "Appuyez sur [b]Espace[/b] pour sauter afin d'atteindre d'autres plateformes. Attention aux chutes dans le vide !",
+	"Courir" : "Maintenez [b]Ctrl[/b] tout en vous déplaçant pour courir. La course augmente la hauteur de vos sauts."
 }
 
 func _ready():
 	$player/Camera2D.set_limits(-1400.0, -1500.0, 2000.0, 1200.0)
+	
+	$player.set_pause(false)
 	
 	for tutorial_title in tutorials:
 		$tutorial.add_dialog(tutorial_title, tutorials.get(tutorial_title))
@@ -31,11 +33,11 @@ func _process(delta: float) -> void:
 	
 	#print("Objet entré en collision avec le joueur :", $player.get_collision())
 	
-	if not $tutorial.completed:
-		$player.paused = true
-	
-	else:
-		$player.paused = false
+	if is_instance_valid($tutorial):
+		if $tutorial.completed:
+			$player.set_pause()
+			$tutorial.completed = false
+			$tutorial.queue_free()
 	
 	if not $player.paused:
 		if $player.is_out_of_screen():
