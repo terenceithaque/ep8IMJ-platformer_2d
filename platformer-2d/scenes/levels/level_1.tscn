@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://dvt3ptqrpsbee" path="res://assets/img/scenes/level_1.png" id="2_6761a"]
 [ext_resource type="PackedScene" uid="uid://cgdkxes5d0oy2" path="res://scenes/levels/level_ending_panel.tscn" id="3_sk5k4"]
 [ext_resource type="PackedScene" uid="uid://dkeaifsu4w2cy" path="res://scenes/player.tscn" id="4_oc4kc"]
+[ext_resource type="PackedScene" uid="uid://bv0y1tuhuvmig" path="res://scenes/discussion.tscn" id="5_6761a"]
 
 [node name="level1" type="Node2D" unique_id=83082200]
 script = ExtResource("1_x42e6")
@@ -46,3 +47,6 @@ position = Vector2(1704, 801)
 
 [node name="player" parent="." unique_id=1208761486 instance=ExtResource("4_oc4kc")]
 position = Vector2(-1081, 183)
+
+[node name="tutorial" parent="." unique_id=188251419 instance=ExtResource("5_6761a")]
+position = Vector2(-500, 1800)

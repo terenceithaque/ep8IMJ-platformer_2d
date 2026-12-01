@@ -2,6 +2,7 @@ extends Node2D
 const DIALOG = preload("res://scenes/dialog_box.tscn")
 
 var current_dialog_index = 0 # Indice du dialogue affiché actuellement
+var completed = false
 
 func add_dialog(dialog_speaker:String, dialog_text:String) -> void: ## Crée une nouvelle boîte de dialogue, définie par le personnage qui le prononce (speaker) et son texte, et l'ajoute dans le groupe des dialogues de la discussion.
 	var dialogs = get_tree().get_nodes_in_group("dialogs")
@@ -37,13 +38,10 @@ func next_dialog_exists() -> bool: ## Renvoie true si le dialogue suivant existe
 	return next_dialog_index in range(len(dialogs))
 
 func _ready():
-	add_dialog("Princesse Cheap", "Bonjour !")
-	add_dialog("Roi démon", "Tu ne gagneras jamais ! AHAHAHAHAH")
-	set_current_dialog_index(0)
 	
-	var dialogs = get_tree().get_nodes_in_group("dialogs")
+	"""var dialogs = get_tree().get_nodes_in_group("dialogs")
 	var current_dialog = dialogs[current_dialog_index]
-	current_dialog.writting_enabled = true
+	current_dialog.writting_enabled = true"""
 	
 
 func _process(delta: float) -> void:
@@ -54,8 +52,14 @@ func _process(delta: float) -> void:
 	# Actualiser le dialogue
 	var current_dialog = dialogs[current_dialog_index]
 	
+	if not current_dialog.writting_enabled:
+		current_dialog.writting_enabled = true
+	
 	if current_dialog.next_button_clicked:
 		if next_dialog_exists():
 			set_current_dialog_index(current_dialog_index + 1)
 			var next_dialog = dialogs[current_dialog_index]
 			next_dialog.writting_enabled = true
+		
+		else:
+			completed = true

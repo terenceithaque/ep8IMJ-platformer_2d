@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://ccgof4hwimuni" path="res://scenes/mobs/skeleton.tscn" id="6_qpwj6"]
 [ext_resource type="PackedScene" uid="uid://bv4mwcba1pvu0" path="res://scenes/coin.tscn" id="8_8qukl"]
 [ext_resource type="PackedScene" uid="uid://41reogxuyffx" path="res://scenes/apple.tscn" id="9_3p04p"]
+[ext_resource type="PackedScene" uid="uid://bv0y1tuhuvmig" path="res://scenes/discussion.tscn" id="10_qsp8v"]
 
 [node name="level_2" type="Node2D" unique_id=266311822]
 position = Vector2(-42, -50)
@@ -164,3 +165,6 @@ position = Vector2(360, 100)
 
 [node name="apple2" parent="." unique_id=643985309 groups=["food"] instance=ExtResource("9_3p04p")]
 position = Vector2(700, -140)
+
+[node name="tutorial" parent="." unique_id=188251419 instance=ExtResource("10_qsp8v")]
+position = Vector2(300, 600)

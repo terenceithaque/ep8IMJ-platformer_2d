@@ -9,11 +9,20 @@ var screen_height = ProjectSettings.get_setting("display/window/size/viewport_he
 @onready var coins = get_tree().get_nodes_in_group("coins")
 @onready var food = get_tree().get_nodes_in_group("food")
 
+var tutorials = {
+	"Ramasser des pièces" : "Ramassez les pièces et collectez-en jusqu'à ce que votre jauge soit remplie. Une fois cela fait, appuyez sur Entrée pour lancer un projectile.",
+	"Se battre" : "Appuyez sur H pour vous battre contre le squelette. Votre jauge de vie est visible en haut à gauche, les ennemis pouvant également vous blesser.",
+	"Se soigner" : "Vous pourrez ramasser des pommes sur votre chemin. Consommez-les pour regagner de la vie"
+}
+
 func _ready() -> void:
 	$music.play()
 	"""var background_image = get_node("canvas/background_image")
 	var background_image_scale = screen_width / background_image.texture.get_size().x"""
 	
+	for tutorial_title in tutorials:
+		$tutorial.add_dialog(tutorial_title, tutorials.get(tutorial_title))
+		
 	var camera = get_node("player/Camera2D")
 	camera.limit_left = -400.0
 	camera.limit_top = -1500.0
@@ -59,6 +68,12 @@ func _process(delta:float) -> void:
 	coins = get_tree().get_nodes_in_group("coins")
 	
 	var player_projectiles = $player.get_active_projectiles()
+	
+	if not $tutorial.completed:
+		$player.paused = true
+	
+	else:
+		$player.paused = false
 	
 	if $player.is_out_of_screen():
 		#print("Le joueur est sorti de l'écran")

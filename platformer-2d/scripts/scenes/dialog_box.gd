@@ -8,6 +8,7 @@ var next_button_clicked = false # Booléen permettant de savoir si le joueur a c
 var speaker = "" # Nom du personnage parlant dans la boîte de dialogue
 
 var writting_enabled = false
+var writting_completed = false
 
 var dialog_text = "" # Texte du dialogue
 var written_text = "" # Partie du texte écrite dans la boîte de dialogue
@@ -47,10 +48,10 @@ func set_dialog_text(text:String) -> void: ## Définit le texte du dialogue, aff
 
 func write_next_letter() -> void: ## Écrit la prochaine lettre du texte du dialogue dans la boîte.
 	
-	if writting_enabled:
+	if writting_enabled and not writting_completed:
 		var paragraphs = dialog_text_label.get_parsed_text().split("\n")
 		
-		if current_letter_index < len(dialog_text) - 1:
+		if current_letter_index < len(dialog_text):
 			dialog_text_label.push_paragraph(HORIZONTAL_ALIGNMENT_LEFT)
 			var next_letter = dialog_text[current_letter_index]
 			written_text += next_letter
@@ -59,7 +60,8 @@ func write_next_letter() -> void: ## Écrit la prochaine lettre du texte du dial
 		else:
 			if not written_text.begins_with("[i]") and not written_text.ends_with("[/i]"):
 				written_text = "[i]" + written_text + "[/i]"
-				
+			
+			writting_completed = true
 			can_click_next = true
 		
 		#print("Dernier paragraphe : ", type_string(typeof(paragraphs[-1])))
@@ -79,6 +81,7 @@ func _process(delta: float) -> void:
 		dialog_text_label.text = written_text
 		can_click_next = true
 		writting_enabled = false
+		writting_completed = true
 		
 	if can_click_next:
 		next_button.visible = true
