@@ -4,7 +4,10 @@ extends Node2D
 @onready var dialog_text_label = $CanvasLayer/dialog/dialog_text
 @onready var next_button_clicked_sound = $CanvasLayer/dialog/next_button_clicked
 
+var next_button_clicked = false # Booléen permettant de savoir si le joueur a cliqué sur le bouton "Suivant"
 var speaker = "" # Nom du personnage parlant dans la boîte de dialogue
+
+var writting_enabled = false
 
 var dialog_text = "" # Texte du dialogue
 var written_text = "" # Partie du texte écrite dans la boîte de dialogue
@@ -16,7 +19,6 @@ var is_focused = false # Variable permettant de savoir si le curseur de la souri
 var can_click_next = false
 
 var dialog_content := ""
-var stop_writing = false
 
 var head_elements : PackedStringArray # Éléments de tête de la boîte de dialogue, qui ne sont pas affectés par l'écriture progressive des lettres
 
@@ -28,7 +30,7 @@ func _ready() -> void:
 
 func set_speaker_name(speaker_name:String="Personnage") -> void: ## Définit le nom du personnage affiché en haut à gauche de la boîte de dialogue
 	
-	print("Nom du personnage parlant : ", speaker_name)
+	#print("Nom du personnage parlant : ", speaker_name)
 	speaker = speaker_name
 	dialog_head_label.push_paragraph(HORIZONTAL_ALIGNMENT_LEFT)
 	
@@ -37,7 +39,7 @@ func set_speaker_name(speaker_name:String="Personnage") -> void: ## Définit le 
 	dialog_content = displayed_name
 	dialog_head_label.add_hr()
 	
-	print("Texte de la tête de boîte de dialogue : ", dialog_head_label.text)
+	#print("Texte de la tête de boîte de dialogue : ", dialog_head_label.text)
 	head_elements.append(displayed_name)
 
 func set_dialog_text(text:String) -> void: ## Définit le texte du dialogue, affiché en-dessous du nom du personnage.
@@ -45,7 +47,7 @@ func set_dialog_text(text:String) -> void: ## Définit le texte du dialogue, aff
 
 func write_next_letter() -> void: ## Écrit la prochaine lettre du texte du dialogue dans la boîte.
 	
-	if not stop_writing:
+	if writting_enabled:
 		var paragraphs = dialog_text_label.get_parsed_text().split("\n")
 		
 		if current_letter_index < len(dialog_text) - 1:
@@ -68,22 +70,21 @@ func write_next_letter() -> void: ## Écrit la prochaine lettre du texte du dial
 func _process(delta: float) -> void:
 	#print(dialog_text_label.get_parsed_text())
 	
-	print("is_focused : ", is_focused)
-	print("Action passer_dialogue pressée : ", Input.is_action_pressed("passer_dialogue"))
+	
 	if Input.is_action_pressed("passer_dialogue") and is_focused:
-		print("Le joueur a cliqué dans la boîte de dialogue")
 		written_text = dialog_text
 		if not written_text.begins_with("[i]") and not written_text.ends_with("[/i]"):
 				written_text = "[i]" + written_text + "[/i]"
 		
 		dialog_text_label.text = written_text
 		can_click_next = true
-		stop_writing = true
+		writting_enabled = false
 		
 	if can_click_next:
 		next_button.visible = true
 
 func _on_next_button_pressed() -> void:
+	next_button_clicked = true
 	$CanvasLayer/dialog.visible = false
 	next_button_clicked_sound.play()
 	
@@ -93,10 +94,8 @@ func _on_update_text_timer_timeout() -> void:
 	write_next_letter()
 
 func _on_dialog_mouse_entered() -> void:
-	print("La souris est entrée dans le champ du dialogue")
 	is_focused = true
 
 
 func _on_dialog_mouse_exited() -> void:
-	print("La souris est sortie du champ du dialogue")
 	is_focused = false
