@@ -122,6 +122,7 @@ Matthew Pablo (musique du boss final, OpenGameArt.org)
 Spring Spring (wingboots, OpenGameArt.org)
 greengiant67 (Blue projectile, OpenGameArt.org)
 laetissima (OpenGameArt.org)
+rubberduck (OpenGameArt.org)
 
 -- Sons --
 Ogrebane (sons des monstres, OpenGameArt.org)
