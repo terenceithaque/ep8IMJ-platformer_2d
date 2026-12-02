@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://dqjq3rl31ec4p" path="res://assets/img/castle/castle_tileset_part2.png" id="2_ogj6a"]
 [ext_resource type="Texture2D" uid="uid://05h127lwipd2" path="res://assets/img/castle/castle_tileset_part3.png" id="3_anwe6"]
 [ext_resource type="PackedScene" uid="uid://dkeaifsu4w2cy" path="res://scenes/player.tscn" id="4_ogj6a"]
+[ext_resource type="AudioStream" uid="uid://cenk3sfv7ag4t" path="res://assets/music/castle.mp3" id="5_anwe6"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_rej77"]
 texture = ExtResource("1_w6h2s")
@@ -6732,3 +6733,8 @@ tile_set = SubResource("TileSet_rej77")
 [node name="player" parent="." unique_id=1208761486 instance=ExtResource("4_ogj6a")]
 position = Vector2(-505, 194)
 collision_mask = 3
+
+[node name="music" type="AudioStreamPlayer" parent="." unique_id=1072116339]
+stream = ExtResource("5_anwe6")
+autoplay = true
+parameters/looping = true
