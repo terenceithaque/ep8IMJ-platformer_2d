@@ -103,12 +103,14 @@ func _process(delta:float) -> void:
 		for enemy in enemies:
 			
 			if is_instance_valid(enemy):
+				
 				enemy.set_process(false)
 	
 	# Si le joueur a atteint la fin du niveau, passer au niveau suivant
 	if $level_ending_panel.reached:
 		save_script.save_player($player.serialize_data())
-		get_tree().change_scene_to_file("res://scenes/main.tscn")
+		get_tree().change_scene_to_file("res://scenes/levels/level_4.tscn"
+		)
 
 
 func _on_child_entered_tree(node: Node) -> void:
