@@ -92,7 +92,7 @@ func setup_from_save() -> void: ## Redéfinit l'état du joueur selon les donné
 	#$sprite.position.y = position_coordinates[1]
 	
 	
-	current_level = Global.player_save_state["level"]
+	#current_level = Global.player_save_state["level"]
 	
 	coin = Global.player_save_state["coin"]
 	max_coin = Global.player_save_state["max_coin"]
