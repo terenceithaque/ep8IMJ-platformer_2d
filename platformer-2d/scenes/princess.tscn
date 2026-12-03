@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://cciqj1m2uvw2e"]
+
+[ext_resource type="Script" uid="uid://tsb3lp68bb4q" path="res://scripts/scenes/princess.gd" id="1_h8nea"]
+[ext_resource type="Texture2D" uid="uid://berwwqb77xxqn" path="res://assets/img/princess/princess.svg" id="1_o4716"]
+[ext_resource type="PackedScene" uid="uid://bv0y1tuhuvmig" path="res://scenes/discussion.tscn" id="2_6t68o"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_y63fj"]
+radius = 85.70881
+
+[node name="princess" type="CharacterBody2D" unique_id=922617942]
+script = ExtResource("1_h8nea")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=105125582]
+position = Vector2(216.00003, 667)
+scale = Vector2(0.167, 0.1)
+texture = ExtResource("1_o4716")
+flip_h = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=391078969]
+position = Vector2(228, 676)
+shape = SubResource("CircleShape2D_y63fj")
+
+[node name="speech" parent="." unique_id=188251419 instance=ExtResource("2_6t68o")]
