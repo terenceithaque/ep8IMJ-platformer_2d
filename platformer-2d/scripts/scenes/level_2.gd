@@ -30,6 +30,8 @@ func _ready() -> void:
 	camera.limit_right = 1500.0
 	camera.limit_bottom = 1200.0
 	
+	save_script.save_player($player.serialize_data())
+	
 	#background_image.set_scale(Vector2(background_image_scale, background_image_scale))
 	
 	for coin in coins:

@@ -15,6 +15,8 @@ func _ready() -> void:
 	# Positionner la caméra du joueur
 	player_camera.set_limits(-4000.0, -1500.0, 8000.0, 5000.0)
 	
+	save_script.save_player($player.serialize_data())
+	
 	$music.play()
 	
 	# Définir les exceptions de collision

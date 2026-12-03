@@ -1,13 +1,21 @@
 extends Node2D
 
+const SAVE = preload("res://scripts/save.gd")
+@onready var save_script = SAVE.new()
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	$player/Camera2D.set_limits(-2000, -4000, 5000, 2000)
 	$intro_text.add_dialog("", "Vous avez pénétré le palais royal ! Cependant, vous ressentez quelque chose de très inhabituel, qu'il n'y aura pas de retour en arrière... Suivez votre instinct, et faites vos preuves !")
 	$player.set_pause(false)
+	
+	save_script.save_player($player.serialize_data())
 
 func _process(delta:float) -> void:
+	
+	var enemies = get_tree().get_nodes_in_group("enemies")
+	var food = get_tree().get_nodes_in_group("food")
 	
 	if is_instance_valid($intro_text):
 		if $intro_text.completed:
@@ -19,3 +27,19 @@ func _process(delta:float) -> void:
 		if $player.is_out_of_screen():
 			$player.dammage(1)
 			$player.position = $player.latest_ground_position
+		
+		for enemy in enemies:
+			if is_instance_valid(enemy):
+				if enemy.is_player_colliding() and enemy.attacking:
+					$player.dammage(1)
+				
+				if enemy.is_player_colliding() and $player.attacking:
+					enemy.dammage($player.attack_dammage)
+		
+		for feeding in food:
+			if is_instance_valid(feeding):
+				if $player.get_collision() == feeding.name:
+					feeding.play_bite_sound()
+					feeding.dissapear()
+					$player.increase_life(2)
+					feeding.remove_from_group("food")
