@@ -11,11 +11,20 @@ func _ready() -> void:
 	$player.set_pause(false)
 	
 	save_script.save_player($player.serialize_data())
+	
+	var coins = get_tree().get_nodes_in_group("coins")
+	var enemies = get_tree().get_nodes_in_group("enemies")
+	
+	for enemy in enemies:
+		for coin in coins:
+			enemy.add_collision_exception_with(coin)
+
 
 func _process(delta:float) -> void:
 	
 	var enemies = get_tree().get_nodes_in_group("enemies")
 	var food = get_tree().get_nodes_in_group("food")
+	var coins = get_tree().get_nodes_in_group("coins")
 	
 	if is_instance_valid($intro_text):
 		if $intro_text.completed:
@@ -43,3 +52,12 @@ func _process(delta:float) -> void:
 					feeding.dissapear()
 					$player.increase_life(2)
 					feeding.remove_from_group("food")
+					
+		
+		for coin in coins:
+			if is_instance_valid(coin):
+				if $player.get_collision() == coin.name:
+					if not coin.collected:
+						$player.increase_coin(5)
+						coin.collect()
+						coin.remove_from_group("coins")

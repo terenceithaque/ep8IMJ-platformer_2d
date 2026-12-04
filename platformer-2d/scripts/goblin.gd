@@ -236,6 +236,7 @@ func _on_sprite_animation_finished() -> void:
 	if attacking and not dead:
 		$sprite.play("attack")
 		invincible = false
+		$collision_shape.position = $sprite.position
 		
 	elif dead:
 		loots()
