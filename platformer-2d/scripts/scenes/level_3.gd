@@ -128,6 +128,9 @@ func _on_child_entered_tree(node: Node) -> void:
 	elif "projectile" in node.name:
 		print("Projectile entré dans la scène")
 		for coin in coins:
-			node.add_collision_exception_with(coin)
+			
+			if is_instance_valid(coin):
+				print("Ajout d'une exception de collision entre le projectile ", node, " et la pièce ", coin)
+				node.add_collision_exception_with(coin)
 			
 		#node.add_collision_exception_with($canvas/TileMap)
