@@ -12,8 +12,8 @@ var RUN_SPEED = WALK_SPEED * 1.75
 var SPEED = WALK_SPEED
 var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
 
-var max_life = 5.0 # Vie (coeurs) du joueur
-var life = 5.0
+var max_life = 10.0 # Vie (coeurs) du joueur
+var life = 10.0
 var dead = false
 @onready var life_bar = get_node("GUI/life_bar/value_bar")
 

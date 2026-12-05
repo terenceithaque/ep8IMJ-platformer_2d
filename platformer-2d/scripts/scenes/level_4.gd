@@ -40,7 +40,7 @@ func _process(delta:float) -> void:
 		for enemy in enemies:
 			if is_instance_valid(enemy):
 				if enemy.is_player_colliding() and enemy.attacking:
-					$player.dammage(1)
+					$player.dammage(2)
 				
 				if enemy.is_player_colliding() and $player.attacking:
 					enemy.dammage($player.attack_dammage)
@@ -50,7 +50,7 @@ func _process(delta:float) -> void:
 				if $player.get_collision() == feeding.name:
 					feeding.play_bite_sound()
 					feeding.dissapear()
-					$player.increase_life(2)
+					$player.increase_life(4)
 					feeding.remove_from_group("food")
 					
 		

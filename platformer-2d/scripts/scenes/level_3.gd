@@ -69,7 +69,7 @@ func _process(delta:float) -> void:
 				if $player.get_collision() == feeding.name:
 					feeding.play_bite_sound()
 					feeding.dissapear()
-					$player.increase_life(2)
+					$player.increase_life(4)
 					feeding.remove_from_group("food")
 		
 		# Gérer les ennemis
@@ -84,7 +84,7 @@ func _process(delta:float) -> void:
 					print(enemy.name, " est à proximité du joueur")
 				
 				if enemy.is_player_colliding() and enemy.attacking:
-					$player.dammage(1)
+					$player.dammage(2)
 				
 				if enemy.is_player_colliding() and $player.attacking:
 					enemy.dammage($player.attack_dammage)
@@ -126,7 +126,7 @@ func _on_child_entered_tree(node: Node) -> void:
 		print("Food : ", food)
 	
 	elif "projectile" in node.name:
-		
+		print("Projectile entré dans la scène")
 		for coin in coins:
 			node.add_collision_exception_with(coin)
 			

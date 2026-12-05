@@ -142,7 +142,7 @@ func _process(delta:float) -> void:
 					feeding.play_bite_sound()
 					feeding.dissapear()
 					feeding.remove_from_group("food")
-					$player.increase_life(2)
+					$player.increase_life(4)
 			
 		if $level_ending_panel.reached:
 			save_script.save_player($player.serialize_data())
