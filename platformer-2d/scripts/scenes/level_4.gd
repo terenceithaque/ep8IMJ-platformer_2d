@@ -40,7 +40,7 @@ func _process(delta:float) -> void:
 		for enemy in enemies:
 			if is_instance_valid(enemy):
 				if enemy.is_player_colliding() and enemy.attacking:
-					$player.dammage(2)
+					$player.dammage(1)
 				
 				if enemy.is_player_colliding() and $player.attacking:
 					enemy.dammage($player.attack_dammage)
