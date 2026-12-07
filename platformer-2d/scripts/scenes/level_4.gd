@@ -26,11 +26,12 @@ func _process(delta:float) -> void:
 	var food = get_tree().get_nodes_in_group("food")
 	var coins = get_tree().get_nodes_in_group("coins")
 	
-	if is_instance_valid($intro_text):
-		if $intro_text.completed:
-			$player.set_pause()
-			$intro_text.completed = true
-			$intro_text.queue_free()
+	if has_node("intro_text"):
+		if is_instance_valid($intro_text):
+			if $intro_text.completed:
+				$player.set_pause()
+				$intro_text.completed = true
+				$intro_text.queue_free()
 		
 	if not $player.paused:
 		if $player.is_out_of_screen():
@@ -70,3 +71,11 @@ func _process(delta:float) -> void:
 		for enemy in enemies:
 			if is_instance_valid(enemy):
 				enemy.set_process(false)
+
+
+func _on_boss_area_body_entered(body: Node2D) -> void:
+	print(body.name, " est entré dans la zone du boss final")
+	
+	# Si le joueur est entré dans la zone du boss final
+	if body.name == "player":
+		$music.seek(200.0) # Terminer la musique du niveau
