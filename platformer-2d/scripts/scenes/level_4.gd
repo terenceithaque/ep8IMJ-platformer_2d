@@ -39,6 +39,9 @@ func _process(delta:float) -> void:
 		
 		for enemy in enemies:
 			if is_instance_valid(enemy):
+				if not enemy.is_processing():
+					enemy.set_process(true)
+					
 				if enemy.is_player_colliding() and enemy.attacking:
 					$player.dammage(1)
 				
@@ -61,3 +64,9 @@ func _process(delta:float) -> void:
 						$player.increase_coin(5)
 						coin.collect()
 						coin.remove_from_group("coins")
+	else:
+		
+		# Mettre les ennemis en pause
+		for enemy in enemies:
+			if is_instance_valid(enemy):
+				enemy.set_process(false)
