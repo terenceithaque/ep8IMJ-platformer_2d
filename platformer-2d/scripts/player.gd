@@ -140,6 +140,7 @@ func dammage(points:int): ## Réduit la vie du joueur du nombre de points indiqu
 		var chosen_hit_sound = get_node("hit_{0}".format([sound_number]))
 		chosen_hit_sound.play()
 		invincible = true
+		$sprite.modulate = Color(1, 0, 0)
 		$invincibility_timer.start()
 	
 	
@@ -561,3 +562,4 @@ func _on_attack_animation_reset_timeout() -> void:
 
 func _on_invincibility_timer_timeout() -> void:
 	invincible = false
+	$sprite.modulate = Color(1, 1, 1)

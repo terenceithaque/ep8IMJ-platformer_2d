@@ -72,11 +72,12 @@ func _process(delta:float) -> void:
 	
 	var player_projectiles = $player.get_active_projectiles()
 	
-	if is_instance_valid($tutorial):
-		if $tutorial.completed:
-			$player.set_pause()
-			$tutorial.completed = false
-			$tutorial.queue_free()
+	if has_node("tutorial"):
+		if is_instance_valid($tutorial):
+			if $tutorial.completed:
+				$player.set_pause()
+				$tutorial.completed = false
+				$tutorial.queue_free()
 	
 	
 	if $player.is_out_of_screen():
