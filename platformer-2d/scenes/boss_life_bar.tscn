@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://buajfwb0dox6h"]
+
+[ext_resource type="Script" uid="uid://c844skxxkir7o" path="res://scripts/scenes/boss_life_bar.gd" id="1_fr1yd"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y63fj"]
+bg_color = Color(0.21568628, 0.54901963, 0.47843137, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jvhes"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jvhes"]
+bg_color = Color(1, 0, 0, 1)
+shadow_offset = Vector2(0, 1)
+
+[node name="life_bar" type="ProgressBar" unique_id=1339171707]
+offset_left = 100.0
+offset_top = 52.0
+offset_right = 1100.0
+offset_bottom = 92.0
+theme_override_styles/fill = SubResource("StyleBoxFlat_y63fj")
+value = 60.0
+show_percentage = false
+script = ExtResource("1_fr1yd")
+metadata/_edit_use_anchors_ = true
+
+[node name="dammage_bar" type="ProgressBar" parent="." unique_id=1168577650]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/background = SubResource("StyleBoxEmpty_jvhes")
+theme_override_styles/fill = SubResource("StyleBoxFlat_jvhes")
+value = 80.0
+show_percentage = false
+
+[node name="dammage_timer" type="Timer" parent="." unique_id=1968666587]
+wait_time = 0.4
+one_shot = true
+
+[connection signal="timeout" from="dammage_timer" to="." method="_on_dammage_timer_timeout"]
