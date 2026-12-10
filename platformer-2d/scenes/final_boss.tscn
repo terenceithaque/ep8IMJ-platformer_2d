@@ -33,6 +33,7 @@
 [ext_resource type="Texture2D" uid="uid://bl11ghshb4gcb" path="res://assets/img/final_boss/animations/atk_1/atk_1_15.png" id="16_3g6to"]
 [ext_resource type="Texture2D" uid="uid://c8c6f72uxyawa" path="res://assets/img/final_boss/animations/idle/idle_16.png" id="16_j436m"]
 [ext_resource type="Texture2D" uid="uid://casqc6r5qguym" path="res://assets/img/final_boss/animations/atk_1/atk_1_16.png" id="17_i1oak"]
+[ext_resource type="FontFile" uid="uid://e5gmwjqburfp" path="res://assets/fonts/Isometra-Regular.ttf" id="34_jvhes"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_i5tas"]
 animations = [{
@@ -146,6 +147,9 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_711e6"]
 radius = 76.29548
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y63fj"]
+bg_color = Color(1, 0, 0, 1)
+
 [node name="final_boss" type="CharacterBody2D" unique_id=1502789890]
 script = ExtResource("1_d3kp8")
 
@@ -159,3 +163,23 @@ metadata/_edit_group_ = true
 position = Vector2(514, 266)
 shape = SubResource("CircleShape2D_711e6")
 metadata/_edit_group_ = true
+
+[node name="boss_name" type="RichTextLabel" parent="." unique_id=982148802]
+offset_right = 1201.0
+offset_bottom = 40.0
+theme_override_constants/shadow_outline_size = 2
+theme_override_fonts/normal_font = ExtResource("34_jvhes")
+text = "Rojj Le Noir"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="life_bar" type="ProgressBar" parent="." unique_id=203713001]
+offset_left = -4.0
+offset_top = 52.0
+offset_right = 1183.0
+offset_bottom = 92.0
+theme_override_styles/fill = SubResource("StyleBoxFlat_y63fj")
+value = 100.0
+show_percentage = false
+metadata/_edit_use_anchors_ = true
