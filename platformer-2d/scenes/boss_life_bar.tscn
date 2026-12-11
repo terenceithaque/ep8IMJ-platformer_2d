@@ -21,7 +21,8 @@ offset_top = 52.0
 offset_right = 1100.0
 offset_bottom = 92.0
 theme_override_styles/fill = SubResource("StyleBoxFlat_y63fj")
-value = 60.0
+max_value = 200.0
+value = 200.0
 show_percentage = false
 script = ExtResource("1_fr1yd")
 metadata/_edit_use_anchors_ = true
@@ -36,11 +37,11 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/background = SubResource("StyleBoxEmpty_jvhes")
 theme_override_styles/fill = SubResource("StyleBoxFlat_jvhes")
-value = 80.0
+max_value = 200.0
+value = 200.0
 show_percentage = false
 
 [node name="dammage_timer" type="Timer" parent="." unique_id=1968666587]
-wait_time = 0.4
 one_shot = true
 
 [connection signal="timeout" from="dammage_timer" to="." method="_on_dammage_timer_timeout"]
