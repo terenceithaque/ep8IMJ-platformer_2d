@@ -147,6 +147,11 @@ animations = [{
 "loop": 0,
 "name": &"idle",
 "speed": 5.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"walk",
+"speed": 5.0
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_711e6"]
@@ -166,7 +171,9 @@ position = Vector2(514, 266)
 shape = SubResource("CircleShape2D_711e6")
 metadata/_edit_group_ = true
 
-[node name="boss_name" type="RichTextLabel" parent="." unique_id=982148802]
+[node name="gui" type="CanvasLayer" parent="." unique_id=1088325312]
+
+[node name="boss_name" type="RichTextLabel" parent="gui" unique_id=982148802]
 offset_right = 1201.0
 offset_bottom = 40.0
 theme_override_constants/shadow_outline_size = 2
@@ -176,11 +183,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
 
-[node name="life_bar" parent="." unique_id=1339171707 instance=ExtResource("35_l6wrr")]
-
-[node name="decrease_life_bar" type="Timer" parent="." unique_id=1435850264]
-wait_time = 2.0
-autostart = true
+[node name="life_bar" parent="gui" unique_id=1339171707 instance=ExtResource("35_l6wrr")]
 
 [node name="attack_1" type="AudioStreamPlayer" parent="." unique_id=1920849722]
 stream = ExtResource("36_4kq4w")
@@ -195,4 +198,3 @@ stream = ExtResource("38_suwc0")
 stream = ExtResource("39_4fxpc")
 
 [connection signal="animation_finished" from="sprite" to="." method="_on_sprite_animation_finished"]
-[connection signal="timeout" from="decrease_life_bar" to="." method="_on_decrease_life_bar_timeout"]

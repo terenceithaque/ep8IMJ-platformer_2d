@@ -3,31 +3,48 @@ extends CharacterBody2D
 
 const SPEED = 300.0
 const JUMP_VELOCITY = -400.0
+var direction = Vector2i.RIGHT
+var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
 
-@onready var life_bar = $life_bar
+@onready var life_bar = $gui/life_bar
 var max_life = 200.0 # Vie maximale du boss
 var life = 200.0
 
-var attacking = true
+var attacking = false
 
-@onready var dammage_timer = $life_bar/dammage_timer
+@onready var dammage_timer = $gui/life_bar/dammage_timer
 
 func _ready():
 	life_bar.init_health(life)
-	$sprite.play("attack")
 
 func update_life_bar(): ## Met à jour l'affichage de la barre de vie du boss, selon sa santé actuelle
 	if is_instance_valid(life_bar):
 		life_bar._set_health(life)
+		
 
+func fall(delta:float) -> void: ## Fait tomber le boss
+	velocity.y += gravity * delta
+	
 
-func _on_decrease_life_bar_timeout() -> void:
-	life -= 20
-	print("Vie du boss : ", life)
+func move() -> void: ## Fait se déplacer le boss à gauche ou à droite selon sa direction actuelle
+	velocity = Vector2(direction.x, 0.0) * SPEED
+	
 
 func _process(_delta):
 	update_life_bar()
 
+func _physics_process(delta: float) -> void:
+	
+	# Le boss chute s'il n'est pas sur le sol
+	if not is_on_floor():
+		fall(delta)
+	
+	# Si le boss est sur le sol, il se déplace
+	else:
+		move()
+		$sprite.play("walk")
+	
+	move_and_slide()
 
 func _on_sprite_animation_finished() -> void:
 	
