@@ -132,6 +132,7 @@ Luke.RSTLTD (OpenGameArt.org)
 Michel Baradari (OpenGameArt.org)
 Mobeyee Sounds (sons des menus, OpenGameArt.org)
 EZduzziteh (OpenGameArt.org)
+Michael Klier (OpenGameArt.org)
 terenceithaque et Rick Hoppman (OpenGameArt.org)
 
 Certains artistes n'ont pas pus être retrouvés en ligne. Je leur adresse également mes remerciements.

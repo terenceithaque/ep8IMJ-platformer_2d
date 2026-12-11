@@ -5,8 +5,8 @@ const SPEED = 300.0
 const JUMP_VELOCITY = -400.0
 
 func _ready():
-	$speech.add_dialog("Princesse Cheap", "Vite " + Global.player_name + " ! Ce monstre va me tuer et et dévorer toutes les économies royales. Aide moi s'il-te-plaît !")
-
+	#$speech.add_dialog("Princesse Cheap", "Vite " + Global.player_name + " ! Ce monstre va me tuer et et dévorer toutes les économies royales. Aide moi s'il-te-plaît !")
+	pass
 """
 func _physics_process(delta: float) -> void:
 	# Add the gravity.

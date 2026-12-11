@@ -16,6 +16,7 @@ var attacking = false
 
 func _ready():
 	life_bar.init_health(life)
+	$sprite.play("walk")
 
 func update_life_bar(): ## Met à jour l'affichage de la barre de vie du boss, selon sa santé actuelle
 	if is_instance_valid(life_bar):
@@ -40,10 +41,12 @@ func _physics_process(delta: float) -> void:
 	
 	# Le boss chute s'il n'est pas sur le sol
 	if not is_on_floor():
+		print("Le boss n'est pas sur le sol")
 		fall(delta)
 	
 	# Si le boss est sur le sol, il se déplace
 	else:
+		print("Le boss est sur le sol et se déplace")
 		move()
 		$sprite.play("walk")
 	

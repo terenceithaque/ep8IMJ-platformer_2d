@@ -7,9 +7,7 @@ var health = 0 : set = _set_health
 
 func _set_health(new_health): ## Définit la valeur de la barre de santé du boss comme étant new_health
 	var prev_health = health # On récupère la santé actuelle du boss
-	print("Santé du boss avant les dégâts : ", prev_health)
 	health = min(max_value, new_health)
-	print("Santé du boss avec dégâts pris en compte : ", health)
 	value = health
 	
 	# On libère la barre de santé du jeu si la vie du boss est inférieure ou égale à 0

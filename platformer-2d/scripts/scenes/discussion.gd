@@ -15,11 +15,9 @@ func add_dialog(dialog_speaker:String, dialog_text:String) -> void: ## Crée une
 func display_current_dialog() -> void: ## Affiche le dialogue actuel en masquant les autres
 	var dialogs = get_tree().get_nodes_in_group("dialogs")
 	
-	print("Indice du dialogue actuel : ", current_dialog_index)
 	for i in range(len(dialogs)):
 		var dialog = dialogs[i]
 		var dialog_panel = dialog.get_node("CanvasLayer/dialog")
-		print("Boîte de dialogue à l'indice ", i, " visible : ", dialog_panel.visible)
 		
 		if i == current_dialog_index:
 			if not dialog_panel.visible and not dialog.next_button_clicked:
@@ -42,6 +40,7 @@ func _ready():
 	"""var dialogs = get_tree().get_nodes_in_group("dialogs")
 	var current_dialog = dialogs[current_dialog_index]
 	current_dialog.writting_enabled = true"""
+	pass
 	
 
 func _process(delta: float) -> void:
@@ -50,16 +49,18 @@ func _process(delta: float) -> void:
 	var dialogs = get_tree().get_nodes_in_group("dialogs")
 	
 	# Actualiser le dialogue
-	var current_dialog = dialogs[current_dialog_index]
 	
-	if not current_dialog.writting_enabled:
-		current_dialog.writting_enabled = true
-	
-	if current_dialog.next_button_clicked:
-		if next_dialog_exists():
-			set_current_dialog_index(current_dialog_index + 1)
-			var next_dialog = dialogs[current_dialog_index]
-			next_dialog.writting_enabled = true
+	if len(dialogs) > 0:
+		var current_dialog = dialogs[current_dialog_index]
 		
-		else:
-			completed = true
+		if not current_dialog.writting_enabled:
+			current_dialog.writting_enabled = true
+		
+		if current_dialog.next_button_clicked:
+			if next_dialog_exists():
+				set_current_dialog_index(current_dialog_index + 1)
+				var next_dialog = dialogs[current_dialog_index]
+				next_dialog.writting_enabled = true
+		
+			else:
+				completed = true
