@@ -10,6 +10,8 @@ func _ready() -> void:
 	$intro_text.add_dialog("", "Vous avez pénétré le palais royal ! Cependant, vous ressentez quelque chose de très inhabituel, qu'il n'y aura pas de retour en arrière... Suivez votre instinct, et faites vos preuves !")
 	$player.set_pause(false)
 	
+	$final_boss.set_gui_visibility(false) # La barre de vie du boss est cachée tant que le joueur n'entre pas dans l'arène
+	
 	save_script.save_player($player.serialize_data())
 	
 	var coins = get_tree().get_nodes_in_group("coins")
@@ -79,3 +81,4 @@ func _on_boss_area_body_entered(body: Node2D) -> void:
 	# Si le joueur est entré dans la zone du boss final
 	if body.name == "player":
 		$music.seek(200.0) # Terminer la musique du niveau
+		$final_boss.set_gui_visibility(true) # Afficher la barre de vie du boss

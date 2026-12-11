@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://41reogxuyffx" path="res://scenes/apple.tscn" id="9_um320"]
 [ext_resource type="PackedScene" uid="uid://bciv3h04ofy82" path="res://scenes/mobs/goblin.tscn" id="10_glw47"]
 [ext_resource type="PackedScene" uid="uid://bv4mwcba1pvu0" path="res://scenes/coin.tscn" id="11_4wsov"]
+[ext_resource type="PackedScene" uid="uid://jfysekaqocu7" path="res://scenes/final_boss.tscn" id="12_qvnao"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_rej77"]
 texture = ExtResource("1_w6h2s")
@@ -6923,5 +6924,8 @@ position = Vector2(701, 362)
 
 [node name="coin24" parent="." unique_id=1862082125 groups=["coins"] instance=ExtResource("11_4wsov")]
 position = Vector2(589, 365)
+
+[node name="final_boss" parent="." unique_id=1502789890 instance=ExtResource("12_qvnao")]
+position = Vector2(2412, 485)
 
 [connection signal="body_entered" from="boss_area" to="." method="_on_boss_area_body_entered"]

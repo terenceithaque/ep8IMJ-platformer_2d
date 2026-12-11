@@ -20,7 +20,10 @@ func _ready():
 func update_life_bar(): ## Met à jour l'affichage de la barre de vie du boss, selon sa santé actuelle
 	if is_instance_valid(life_bar):
 		life_bar._set_health(life)
-		
+
+
+func set_gui_visibility(show_gui:bool=true) -> void: ## Affiche ou cache la barre de vie ainsi que le nom du boss
+	$gui.visible = show_gui
 
 func fall(delta:float) -> void: ## Fait tomber le boss
 	velocity.y += gravity * delta
