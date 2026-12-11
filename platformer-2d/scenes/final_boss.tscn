@@ -33,12 +33,24 @@
 [ext_resource type="Texture2D" uid="uid://bl11ghshb4gcb" path="res://assets/img/final_boss/animations/atk_1/atk_1_15.png" id="16_3g6to"]
 [ext_resource type="Texture2D" uid="uid://c8c6f72uxyawa" path="res://assets/img/final_boss/animations/idle/idle_16.png" id="16_j436m"]
 [ext_resource type="Texture2D" uid="uid://casqc6r5qguym" path="res://assets/img/final_boss/animations/atk_1/atk_1_16.png" id="17_i1oak"]
+[ext_resource type="Texture2D" uid="uid://cmvyaqvtnjttn" path="res://assets/img/final_boss/animations/walk/walk_1.png" id="34_7an6u"]
 [ext_resource type="FontFile" uid="uid://e5gmwjqburfp" path="res://assets/fonts/Isometra-Regular.ttf" id="34_jvhes"]
+[ext_resource type="Texture2D" uid="uid://bxxn7oaaxjebm" path="res://assets/img/final_boss/animations/walk/walk_2.png" id="35_8qlv4"]
 [ext_resource type="PackedScene" uid="uid://buajfwb0dox6h" path="res://scenes/boss_life_bar.tscn" id="35_l6wrr"]
 [ext_resource type="AudioStream" uid="uid://c7kabdbirmmlm" path="res://assets/sounds/final_boss/final_boss_hit_01.mp3" id="36_4kq4w"]
+[ext_resource type="Texture2D" uid="uid://dbdkopbhvi47v" path="res://assets/img/final_boss/animations/walk/walk_3.png" id="36_sbdfx"]
 [ext_resource type="AudioStream" uid="uid://coe8drxnxyp65" path="res://assets/sounds/final_boss/final_boss_hit_02.mp3" id="37_1nuwx"]
+[ext_resource type="Texture2D" uid="uid://bwav7vlol7dik" path="res://assets/img/final_boss/animations/walk/walk_4.png" id="37_anlus"]
+[ext_resource type="Texture2D" uid="uid://12otxl7gnx75" path="res://assets/img/final_boss/animations/walk/walk_5.png" id="38_bm0gf"]
 [ext_resource type="AudioStream" uid="uid://c8w2j0h7cav0m" path="res://assets/sounds/final_boss/final_boss_death_01.mp3" id="38_suwc0"]
 [ext_resource type="AudioStream" uid="uid://bqnvccohbdhnr" path="res://assets/sounds/final_boss/final_boss_death_02.mp3" id="39_4fxpc"]
+[ext_resource type="Texture2D" uid="uid://bs1mo3h2vthpq" path="res://assets/img/final_boss/animations/walk/walk_6.png" id="39_r1h71"]
+[ext_resource type="Texture2D" uid="uid://bfhipx0507diu" path="res://assets/img/final_boss/animations/walk/walk_7.png" id="40_hnexc"]
+[ext_resource type="Texture2D" uid="uid://48t1k5cvo0to" path="res://assets/img/final_boss/animations/walk/walk_8.png" id="41_pywtk"]
+[ext_resource type="Texture2D" uid="uid://dg4rkuorl5erv" path="res://assets/img/final_boss/animations/walk/walk_9.png" id="42_8lda8"]
+[ext_resource type="Texture2D" uid="uid://duo4eg3h60vq" path="res://assets/img/final_boss/animations/walk/walk_10.png" id="43_n26r2"]
+[ext_resource type="Texture2D" uid="uid://6mbksk3u63dp" path="res://assets/img/final_boss/animations/walk/walk_11.png" id="44_cyqrv"]
+[ext_resource type="Texture2D" uid="uid://btwkewcueky7" path="res://assets/img/final_boss/animations/walk/walk_12.png" id="45_k2vcy"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_i5tas"]
 animations = [{
@@ -148,8 +160,44 @@ animations = [{
 "name": &"idle",
 "speed": 5.0
 }, {
-"frames": [],
-"loop": 1,
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("34_7an6u")
+}, {
+"duration": 1.0,
+"texture": ExtResource("35_8qlv4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("36_sbdfx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("37_anlus")
+}, {
+"duration": 1.0,
+"texture": ExtResource("38_bm0gf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("39_r1h71")
+}, {
+"duration": 1.0,
+"texture": ExtResource("40_hnexc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("41_pywtk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("42_8lda8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("43_n26r2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("44_cyqrv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("45_k2vcy")
+}],
+"loop": 0,
 "name": &"walk",
 "speed": 5.0
 }]
@@ -163,7 +211,7 @@ script = ExtResource("1_d3kp8")
 [node name="sprite" type="AnimatedSprite2D" parent="." unique_id=380721683]
 position = Vector2(520, 251)
 sprite_frames = SubResource("SpriteFrames_i5tas")
-animation = &"attack"
+animation = &"walk"
 metadata/_edit_group_ = true
 
 [node name="collision_shape" type="CollisionShape2D" parent="." unique_id=1371004584]
@@ -179,6 +227,7 @@ offset_bottom = 40.0
 theme_override_constants/shadow_outline_size = 2
 theme_override_fonts/normal_font = ExtResource("34_jvhes")
 text = "Rojj Le Noir"
+scroll_active = false
 horizontal_alignment = 1
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true

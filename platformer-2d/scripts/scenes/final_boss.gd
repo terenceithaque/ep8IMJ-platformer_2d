@@ -3,7 +3,7 @@ extends CharacterBody2D
 
 const SPEED = 300.0
 const JUMP_VELOCITY = -400.0
-var direction = Vector2i.RIGHT
+var direction = Vector2i.LEFT
 var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
 
 @onready var life_bar = $gui/life_bar
@@ -16,8 +16,6 @@ var attacking = false
 
 func _ready():
 	life_bar.init_health(life)
-	$sprite.play("walk")
-
 func update_life_bar(): ## Met à jour l'affichage de la barre de vie du boss, selon sa santé actuelle
 	if is_instance_valid(life_bar):
 		life_bar._set_health(life)
