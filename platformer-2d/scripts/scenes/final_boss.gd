@@ -10,12 +10,14 @@ var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
 var max_life = 200.0 # Vie maximale du boss
 var life = 200.0
 
+var beaten = false
 var attacking = false
 
 @onready var dammage_timer = $gui/life_bar/dammage_timer
 
 func _ready():
 	life_bar.init_health(life)
+
 func update_life_bar(): ## Met à jour l'affichage de la barre de vie du boss, selon sa santé actuelle
 	if is_instance_valid(life_bar):
 		life_bar._set_health(life)
@@ -30,7 +32,13 @@ func fall(delta:float) -> void: ## Fait tomber le boss
 
 func move() -> void: ## Fait se déplacer le boss à gauche ou à droite selon sa direction actuelle
 	velocity = Vector2(direction.x, 0.0) * SPEED
+
+
+func dammage(points:int) -> void: ## Réduit la vie du boss d'autant de points que la valeur passée en paramètre
+	life -= points
 	
+	if life <= 0:
+		beaten = true
 
 func _process(_delta):
 	update_life_bar()

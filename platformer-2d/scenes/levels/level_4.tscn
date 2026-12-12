@@ -6933,4 +6933,6 @@ position = Vector2(3211, 548)
 position = Vector2(3992, 504)
 scale = Vector2(0.5, 0.5)
 
+[node name="before_final_fight_discussion" parent="." unique_id=950791700 instance=ExtResource("7_5vn0v")]
+
 [connection signal="body_entered" from="boss_area" to="." method="_on_boss_area_body_entered"]

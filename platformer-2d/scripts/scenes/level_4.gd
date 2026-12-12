@@ -82,3 +82,8 @@ func _on_boss_area_body_entered(body: Node2D) -> void:
 	if body.name == "player":
 		$music.seek(200.0) # Terminer la musique du niveau
 		$final_boss.set_gui_visibility(true) # Afficher la barre de vie du boss
+		
+		$before_final_fight_discussion.add_dialog("Princesse Cheap",
+		"Au secour, " + Global.player_name + " ! Ce monstre va me tuer si tu n'interviens pas tout de suite !")
+		$before_final_fight_discussion.add_dialog("Rojj Le Noir",
+		"Grâce à votre chère princesse, je vais pouvoir canaliser le pouvoir de l'économie, le royaume sera endetté à jamais. AHAHAHAH !")
