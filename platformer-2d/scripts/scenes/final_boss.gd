@@ -6,12 +6,17 @@ const JUMP_VELOCITY = -400.0
 var direction = Vector2i.LEFT
 var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
 
+var APPLE = preload("res://scenes/apple.tscn")
+var can_apple_spawn = true
+
+
 @onready var life_bar = $gui/life_bar
 var max_life = 200.0 # Vie maximale du boss
 var life = 200.0
 
 var beaten = false
 var attacking = false
+var walking = false
 
 @onready var dammage_timer = $gui/life_bar/dammage_timer
 @onready var player = get_parent().get_node("player") # Joueur
@@ -40,28 +45,71 @@ func fall(delta:float) -> void: ## Fait tomber le boss
 func move() -> void: ## Fait se déplacer le boss à gauche ou à droite selon sa direction actuelle
 	velocity = Vector2(direction.x, 0.0) * SPEED
 
-
 func dammage(points:int) -> void: ## Réduit la vie du boss d'autant de points que la valeur passée en paramètre
 	life -= points
 	
 	if life <= 0:
 		beaten = true
 
+
+func is_player_colliding() -> bool: ## Renvoie True si le joueur est en collision avec le boss
+	for index in get_slide_collision_count():
+		var collision = get_slide_collision(index)
+		var body := collision.get_collider()
+		return body.name == "player"
+	
+	return false
+
 func _process(_delta):
 	update_life_bar()
 	
+	print("Animation du boss : ", $sprite.animation)
 	if is_player_close():
 		print("Le boss est à proximité du joueur")
+	
+	if is_player_colliding():
+		player.dammage(1)
+		attacking = true
+		walking = false
+	
+	else:
+		attacking = false
+		walking = true
+	
+	print("attacking : ", attacking, ", walking : ", walking)
 		
 
 func update_direction() -> void: ## Met à jour la direction vers laquelle le boss se déplace en fonction sa position par rapport au joueur
-	if relative_to_player_position.x < 0:
+	if relative_to_player_position.x < -300:
 		direction = Vector2i.LEFT
 		$sprite.flip_h = false
 		
-	else:
+		if can_apple_spawn:
+			# Faire apparaître une pomme à droite du boss
+			var apple = APPLE.instantiate()
+			apple.add_to_group("food")
+			get_parent().add_child(apple)
+			apple.position.x = position.x + 300
+			apple.position.y = position.y
+			can_apple_spawn = false
+			$apple_spawned.start()
+		
+	elif relative_to_player_position.x > 300:
 		direction = Vector2i.RIGHT
 		$sprite.flip_h = true
+		
+		
+		if can_apple_spawn:
+			# Faire apparatre une pomme à gauche du boss
+			var apple = APPLE.instantiate()
+			apple.add_to_group("food")
+			get_parent().add_child(apple)
+			apple.position.x = position.x - 300
+			apple.position.y = position.y
+			can_apple_spawn = false
+			$apple_spawned.start()
+
+
 
 func _physics_process(delta: float) -> void:
 	
@@ -74,7 +122,6 @@ func _physics_process(delta: float) -> void:
 	else:
 		print("Le boss est sur le sol et se déplace")
 		move()
-		$sprite.play("walk")
 	
 	relative_to_player_position = Vector2i(player.position.x - position.x, player.position.y - position.y)
 	print("Position du boss par rapport au joueur : ", relative_to_player_position)
@@ -84,8 +131,16 @@ func _physics_process(delta: float) -> void:
 func _on_sprite_animation_finished() -> void:
 	
 	# Actualiser l'animation selon l'état du boss
-	if attacking:
+	
+	if walking:
+		$sprite.play("walk")
+		
+	elif attacking:
 		$sprite.play("attack")
 		$attack_1.play()
 	
 	
+
+
+func _on_apple_spawned_timeout() -> void:
+	can_apple_spawn = true

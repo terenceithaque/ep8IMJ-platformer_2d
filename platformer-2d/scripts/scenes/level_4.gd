@@ -5,6 +5,8 @@ const SAVE = preload("res://scripts/save.gd")
 
 var before_final_fight_discussion_started = false
 
+var boss_zone_crossed = false
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -46,6 +48,8 @@ func _process(delta:float) -> void:
 			$before_final_fight_discussion.completed = true
 			$before_final_fight_discussion.queue_free()
 			$final_boss.set_physics_process(true)
+			$music.stream = load("res://assets/music/final_boss.mp3")
+			$music.play()
 		
 	if not $player.paused:
 		if $player.is_out_of_screen():
@@ -92,15 +96,19 @@ func _on_boss_area_body_entered(body: Node2D) -> void:
 	
 	# Si le joueur est entré dans la zone du boss final
 	if body.name == "player":
-		$music.seek(200.0) # Terminer la musique du niveau
-		$final_boss.set_gui_visibility(true) # Afficher la barre de vie du boss
 		
-		if has_node("before_final_fight_discussion"):
-			$before_final_fight_discussion.add_dialog("Princesse Cheap",
-			"Au secour, " + Global.player_name + " ! Ce monstre va me tuer si tu n'interviens pas tout de suite !")
-				
-			$before_final_fight_discussion.add_dialog("Rojj Le Noir",
-			"Grâce à votre chère princesse, je vais pouvoir canaliser le pouvoir de l'économie, le royaume sera endetté à jamais. AHAHAHAH !")
-			before_final_fight_discussion_started = true
+		if not boss_zone_crossed:
+			$music.seek(200.0) # Terminer la musique du niveau
+			$final_boss.set_gui_visibility(true) # Afficher la barre de vie du boss
 			
-			$before_final_fight_discussion.maintain_incomplete = false
+			if has_node("before_final_fight_discussion"):
+				$before_final_fight_discussion.add_dialog("Princesse Cheap",
+				"Au secour, " + Global.player_name + " ! Ce monstre va me tuer si tu n'interviens pas tout de suite !")
+					
+				$before_final_fight_discussion.add_dialog("Rojj Le Noir",
+				"Grâce à votre chère princesse, je vais pouvoir canaliser le pouvoir de l'économie, le royaume sera endetté à jamais. AHAHAHAH !")
+				before_final_fight_discussion_started = true
+				
+				$before_final_fight_discussion.maintain_incomplete = false
+			
+			boss_zone_crossed = true
