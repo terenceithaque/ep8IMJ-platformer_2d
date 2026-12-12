@@ -15,6 +15,7 @@ func _ready() -> void:
 	$before_final_fight_discussion.maintain_incomplete = true
 	
 	$final_boss.set_gui_visibility(false) # La barre de vie du boss est cachée tant que le joueur n'entre pas dans l'arène
+	$final_boss.set_physics_process(false)
 	
 	save_script.save_player($player.serialize_data())
 	
@@ -44,6 +45,7 @@ func _process(delta:float) -> void:
 			$player.paused = false
 			$before_final_fight_discussion.completed = true
 			$before_final_fight_discussion.queue_free()
+			$final_boss.set_physics_process(true)
 		
 	if not $player.paused:
 		if $player.is_out_of_screen():

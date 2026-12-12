@@ -14,6 +14,9 @@ var beaten = false
 var attacking = false
 
 @onready var dammage_timer = $gui/life_bar/dammage_timer
+@onready var player = get_parent().get_node("player") # Joueur
+
+var relative_to_player_position = Vector2i(0.0, 0.0) # Position du boss relative au joueur
 
 func _ready():
 	life_bar.init_health(life)
@@ -22,6 +25,10 @@ func update_life_bar(): ## Met à jour l'affichage de la barre de vie du boss, s
 	if is_instance_valid(life_bar):
 		life_bar._set_health(life)
 
+func is_player_close(): ## Renvoie true si le joueur est à proximité, false sinon
+	var distance = abs(position.x - player.position.x)
+	#print(distance)
+	return distance <= 500
 
 func set_gui_visibility(show_gui:bool=true) -> void: ## Affiche ou cache la barre de vie ainsi que le nom du boss
 	$gui.visible = show_gui
@@ -42,6 +49,19 @@ func dammage(points:int) -> void: ## Réduit la vie du boss d'autant de points q
 
 func _process(_delta):
 	update_life_bar()
+	
+	if is_player_close():
+		print("Le boss est à proximité du joueur")
+		
+
+func update_direction() -> void: ## Met à jour la direction vers laquelle le boss se déplace en fonction sa position par rapport au joueur
+	if relative_to_player_position.x < 0:
+		direction = Vector2i.LEFT
+		$sprite.flip_h = false
+		
+	else:
+		direction = Vector2i.RIGHT
+		$sprite.flip_h = true
 
 func _physics_process(delta: float) -> void:
 	
@@ -56,6 +76,9 @@ func _physics_process(delta: float) -> void:
 		move()
 		$sprite.play("walk")
 	
+	relative_to_player_position = Vector2i(player.position.x - position.x, player.position.y - position.y)
+	print("Position du boss par rapport au joueur : ", relative_to_player_position)
+	update_direction()
 	move_and_slide()
 
 func _on_sprite_animation_finished() -> void:
