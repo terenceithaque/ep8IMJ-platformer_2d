@@ -3,6 +3,7 @@ const DIALOG = preload("res://scenes/dialog_box.tscn")
 
 var current_dialog_index = 0 # Indice du dialogue affiché actuellement
 var completed = false
+var maintain_incomplete = false # Si True, maintient le dialogue dans un état incomplet (non terminé).
 
 func add_dialog(dialog_speaker:String, dialog_text:String) -> void: ## Crée une nouvelle boîte de dialogue, définie par le personnage qui le prononce (speaker) et son texte, et l'ajoute dans le groupe des dialogues de la discussion.
 	var dialogs = get_tree().get_nodes_in_group("dialogs")
@@ -61,6 +62,9 @@ func _process(delta: float) -> void:
 				set_current_dialog_index(current_dialog_index + 1)
 				var next_dialog = dialogs[current_dialog_index]
 				next_dialog.writting_enabled = true
-		
+			
+			elif maintain_incomplete:
+				completed = false
+				
 			else:
 				completed = true

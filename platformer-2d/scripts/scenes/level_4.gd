@@ -3,12 +3,16 @@ extends Node2D
 const SAVE = preload("res://scripts/save.gd")
 @onready var save_script = SAVE.new()
 
+var before_final_fight_discussion_started = false
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	$player/Camera2D.set_limits(-2000, -4000, 5000, 2000)
 	$intro_text.add_dialog("", "Vous avez pénétré le palais royal ! Cependant, vous ressentez quelque chose de très inhabituel, qu'il n'y aura pas de retour en arrière... Suivez votre instinct, et faites vos preuves !")
 	$player.set_pause(false)
+	
+	$before_final_fight_discussion.maintain_incomplete = true
 	
 	$final_boss.set_gui_visibility(false) # La barre de vie du boss est cachée tant que le joueur n'entre pas dans l'arène
 	
@@ -34,6 +38,12 @@ func _process(delta:float) -> void:
 				$player.set_pause()
 				$intro_text.completed = true
 				$intro_text.queue_free()
+	
+	if has_node("before_final_fight_discussion"):
+		if $before_final_fight_discussion.completed:
+			$player.paused = false
+			$before_final_fight_discussion.completed = true
+			$before_final_fight_discussion.queue_free()
 		
 	if not $player.paused:
 		if $player.is_out_of_screen():
@@ -83,7 +93,12 @@ func _on_boss_area_body_entered(body: Node2D) -> void:
 		$music.seek(200.0) # Terminer la musique du niveau
 		$final_boss.set_gui_visibility(true) # Afficher la barre de vie du boss
 		
-		$before_final_fight_discussion.add_dialog("Princesse Cheap",
-		"Au secour, " + Global.player_name + " ! Ce monstre va me tuer si tu n'interviens pas tout de suite !")
-		$before_final_fight_discussion.add_dialog("Rojj Le Noir",
-		"Grâce à votre chère princesse, je vais pouvoir canaliser le pouvoir de l'économie, le royaume sera endetté à jamais. AHAHAHAH !")
+		if has_node("before_final_fight_discussion"):
+			$before_final_fight_discussion.add_dialog("Princesse Cheap",
+			"Au secour, " + Global.player_name + " ! Ce monstre va me tuer si tu n'interviens pas tout de suite !")
+				
+			$before_final_fight_discussion.add_dialog("Rojj Le Noir",
+			"Grâce à votre chère princesse, je vais pouvoir canaliser le pouvoir de l'économie, le royaume sera endetté à jamais. AHAHAHAH !")
+			before_final_fight_discussion_started = true
+			
+			$before_final_fight_discussion.maintain_incomplete = false
