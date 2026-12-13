@@ -33,7 +33,7 @@ func update_life_bar(): ## Met à jour l'affichage de la barre de vie du boss, s
 func is_player_close(): ## Renvoie true si le joueur est à proximité, false sinon
 	var distance = abs(position.x - player.position.x)
 	#print(distance)
-	return distance <= 500
+	return distance <= 300
 
 func set_gui_visibility(show_gui:bool=true) -> void: ## Affiche ou cache la barre de vie ainsi que le nom du boss
 	$gui.visible = show_gui
@@ -64,11 +64,11 @@ func _process(_delta):
 	update_life_bar()
 	
 	print("Animation du boss : ", $sprite.animation)
-	if is_player_close():
-		print("Le boss est à proximité du joueur")
 	
 	if is_player_colliding():
 		player.dammage(1)
+	
+	elif is_player_close():
 		attacking = true
 		walking = false
 	
@@ -76,7 +76,17 @@ func _process(_delta):
 		attacking = false
 		walking = true
 	
-	print("attacking : ", attacking, ", walking : ", walking)
+	update_animation()
+
+
+func update_animation() -> void: ## Actualise l'animation du boss selon son état
+	print("Animation du boss : ", $sprite.animation)
+	if attacking and $sprite.animation != "attack":
+		$sprite.play("attack")
+		$attack_1.play()
+	
+	elif walking and $sprite.animation != "walk":
+		$sprite.play("walk")
 		
 
 func update_direction() -> void: ## Met à jour la direction vers laquelle le boss se déplace en fonction sa position par rapport au joueur
@@ -127,17 +137,6 @@ func _physics_process(delta: float) -> void:
 	print("Position du boss par rapport au joueur : ", relative_to_player_position)
 	update_direction()
 	move_and_slide()
-
-func _on_sprite_animation_finished() -> void:
-	
-	# Actualiser l'animation selon l'état du boss
-	
-	if walking:
-		$sprite.play("walk")
-		
-	elif attacking:
-		$sprite.play("attack")
-		$attack_1.play()
 	
 	
 

@@ -32,6 +32,7 @@ func _ready() -> void:
 
 func _process(delta:float) -> void:
 	
+	print("final_boss.processing : ", $final_boss.is_processing())
 	var enemies = get_tree().get_nodes_in_group("enemies")
 	var food = get_tree().get_nodes_in_group("food")
 	var coins = get_tree().get_nodes_in_group("coins")
@@ -48,6 +49,7 @@ func _process(delta:float) -> void:
 			$player.paused = false
 			$before_final_fight_discussion.completed = true
 			$before_final_fight_discussion.queue_free()
+			$final_boss.set_process(true)
 			$final_boss.set_physics_process(true)
 			$music.stream = load("res://assets/music/final_boss.mp3")
 			$music.play()

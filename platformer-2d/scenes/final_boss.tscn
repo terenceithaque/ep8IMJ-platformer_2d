@@ -211,9 +211,7 @@ script = ExtResource("1_d3kp8")
 [node name="sprite" type="AnimatedSprite2D" parent="." unique_id=380721683]
 position = Vector2(520, 251)
 sprite_frames = SubResource("SpriteFrames_i5tas")
-animation = &"attack"
-frame = 15
-frame_progress = 1.0
+animation = &"walk"
 metadata/_edit_group_ = true
 
 [node name="collision_shape" type="CollisionShape2D" parent="." unique_id=1371004584]
@@ -251,5 +249,4 @@ stream = ExtResource("39_4fxpc")
 [node name="apple_spawned" type="Timer" parent="." unique_id=1765956972]
 wait_time = 5.0
 
-[connection signal="animation_finished" from="sprite" to="." method="_on_sprite_animation_finished"]
 [connection signal="timeout" from="apple_spawned" to="." method="_on_apple_spawned_timeout"]
