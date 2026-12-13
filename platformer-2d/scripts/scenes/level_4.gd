@@ -4,6 +4,7 @@ const SAVE = preload("res://scripts/save.gd")
 @onready var save_script = SAVE.new()
 
 var before_final_fight_discussion_started = false
+var final_fight_started = false
 
 var boss_zone_crossed = false
 
@@ -50,11 +51,16 @@ func _process(delta:float) -> void:
 			$final_boss.set_physics_process(true)
 			$music.stream = load("res://assets/music/final_boss.mp3")
 			$music.play()
+			final_fight_started = true
 		
 	if not $player.paused:
 		if $player.is_out_of_screen():
 			$player.dammage(1)
 			$player.position = $player.latest_ground_position
+		
+		if (not $final_boss.is_physics_processing()) and final_fight_started:
+			$final_boss.set_process(true)
+			$final_boss.set_physics_process(true)
 		
 		for enemy in enemies:
 			if is_instance_valid(enemy):
@@ -89,6 +95,10 @@ func _process(delta:float) -> void:
 		for enemy in enemies:
 			if is_instance_valid(enemy):
 				enemy.set_process(false)
+		
+		# Mettre le boss en pause
+		$final_boss.set_process(false)
+		$final_boss.set_physics_process(false)
 
 
 func _on_boss_area_body_entered(body: Node2D) -> void:

@@ -80,7 +80,7 @@ func _process(_delta):
 		
 
 func update_direction() -> void: ## Met à jour la direction vers laquelle le boss se déplace en fonction sa position par rapport au joueur
-	if relative_to_player_position.x < -300:
+	if relative_to_player_position.x < -500:
 		direction = Vector2i.LEFT
 		$sprite.flip_h = false
 		
@@ -94,7 +94,7 @@ func update_direction() -> void: ## Met à jour la direction vers laquelle le bo
 			can_apple_spawn = false
 			$apple_spawned.start()
 		
-	elif relative_to_player_position.x > 300:
+	elif relative_to_player_position.x > 500:
 		direction = Vector2i.RIGHT
 		$sprite.flip_h = true
 		
