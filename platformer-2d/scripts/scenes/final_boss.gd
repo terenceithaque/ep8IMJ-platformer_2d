@@ -50,6 +50,9 @@ func dammage(points:int) -> void: ## Réduit la vie du boss d'autant de points q
 	
 	if life <= 0:
 		beaten = true
+	
+	$sprite.modulate = Color(1, 0, 0)
+	$dammage_timer.start()
 
 
 func is_player_colliding() -> bool: ## Renvoie True si le joueur est en collision avec le boss
@@ -143,3 +146,7 @@ func _physics_process(delta: float) -> void:
 
 func _on_apple_spawned_timeout() -> void:
 	can_apple_spawn = true
+
+
+func _on_dammage_timer_timeout() -> void:
+	$sprite.modulate = Color(1, 1, 1)

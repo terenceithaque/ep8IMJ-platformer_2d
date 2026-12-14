@@ -249,4 +249,8 @@ stream = ExtResource("39_4fxpc")
 [node name="apple_spawned" type="Timer" parent="." unique_id=1765956972]
 wait_time = 5.0
 
+[node name="dammage_timer" type="Timer" parent="." unique_id=19236421]
+one_shot = true
+
 [connection signal="timeout" from="apple_spawned" to="." method="_on_apple_spawned_timeout"]
+[connection signal="timeout" from="dammage_timer" to="." method="_on_dammage_timer_timeout"]

@@ -32,10 +32,12 @@ func _ready() -> void:
 
 func _process(delta:float) -> void:
 	
-	print("final_boss.processing : ", $final_boss.is_processing())
 	var enemies = get_tree().get_nodes_in_group("enemies")
 	var food = get_tree().get_nodes_in_group("food")
 	var coins = get_tree().get_nodes_in_group("coins")
+	
+	# Projectiles lancés par le joueur
+	var projectiles = $player.get_active_projectiles() 
 	
 	if has_node("intro_text"):
 		if is_instance_valid($intro_text):
@@ -74,6 +76,11 @@ func _process(delta:float) -> void:
 				
 				if enemy.is_player_colliding() and $player.attacking:
 					enemy.dammage($player.attack_dammage)
+				
+				for projectile in projectiles:
+					if projectile.get_collider_name() == enemy.name:
+						enemy.dammage(10)
+						projectile.queue_free()
 		
 		for feeding in food:
 			if is_instance_valid(feeding):
@@ -95,6 +102,11 @@ func _process(delta:float) -> void:
 		if final_fight_started:
 			if $final_boss.is_player_colliding() and $player.attacking:
 				$final_boss.dammage($player.attack_dammage)
+			
+			for projectile in projectiles:
+				if projectile.get_collider_name() == $final_boss.name:
+					$final_boss.dammage(40)
+					projectile.queue_free()
 	
 	
 	
