@@ -53,6 +53,15 @@ func dammage(points:int) -> void: ## Réduit la vie du boss d'autant de points q
 	
 	$sprite.modulate = Color(1, 0, 0)
 	$dammage_timer.start()
+	
+	$life_regeneration_timer.start()
+
+func regenerate_life() -> void: ## Fait récupérer une partie de sa santé au boss
+	if (max_life - life) > 30:
+		life += 30
+	
+	else:
+		life = max_life
 
 
 func is_player_colliding() -> bool: ## Renvoie True si le joueur est en collision avec le boss
@@ -102,6 +111,7 @@ func update_direction() -> void: ## Met à jour la direction vers laquelle le bo
 			var apple = APPLE.instantiate()
 			apple.add_to_group("food")
 			get_parent().add_child(apple)
+			add_collision_exception_with(apple)
 			apple.position.x = position.x + 300
 			apple.position.y = position.y
 			can_apple_spawn = false
@@ -117,6 +127,7 @@ func update_direction() -> void: ## Met à jour la direction vers laquelle le bo
 			var apple = APPLE.instantiate()
 			apple.add_to_group("food")
 			get_parent().add_child(apple)
+			add_collision_exception_with(apple)
 			apple.position.x = position.x - 300
 			apple.position.y = position.y
 			can_apple_spawn = false
@@ -150,3 +161,8 @@ func _on_apple_spawned_timeout() -> void:
 
 func _on_dammage_timer_timeout() -> void:
 	$sprite.modulate = Color(1, 1, 1)
+
+
+func _on_life_regeneration_timer_timeout() -> void:
+	#regenerate_life()
+	pass

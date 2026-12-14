@@ -5,6 +5,7 @@ const SAVE = preload("res://scripts/save.gd")
 
 var before_final_fight_discussion_started = false
 var final_fight_started = false
+var final_fight_ended = false
 
 var boss_zone_crossed = false
 
@@ -58,10 +59,12 @@ func _process(delta:float) -> void:
 			$music.play()
 			final_fight_started = true
 	
+	
 	if has_node("final_boss"):
 		if is_instance_valid($final_boss):
 			if $final_boss.beaten:
 				$final_boss.queue_free()
+				final_fight_ended = true
 		
 	if not $player.paused:
 		if $player.is_out_of_screen():
@@ -105,7 +108,7 @@ func _process(delta:float) -> void:
 						coin.collect()
 						coin.remove_from_group("coins")
 		
-		if final_fight_started:
+		if final_fight_started and not final_fight_ended:
 			if $final_boss.is_player_colliding() and $player.attacking:
 				$final_boss.dammage($player.attack_dammage)
 			
@@ -123,9 +126,10 @@ func _process(delta:float) -> void:
 			if is_instance_valid(enemy):
 				enemy.set_process(false)
 		
-		# Mettre le boss en pause
-		$final_boss.set_process(false)
-		$final_boss.set_physics_process(false)
+		if not final_fight_ended:
+			# Mettre le boss en pause
+			$final_boss.set_process(false)
+			$final_boss.set_physics_process(false)
 
 
 func _on_boss_area_body_entered(body: Node2D) -> void:
