@@ -91,6 +91,13 @@ func _process(delta:float) -> void:
 						$player.increase_coin(5)
 						coin.collect()
 						coin.remove_from_group("coins")
+		
+		if final_fight_started:
+			if $final_boss.is_player_colliding() and $player.attacking:
+				$final_boss.dammage($player.attack_dammage)
+	
+	
+	
 	else:
 		
 		# Mettre les ennemis en pause

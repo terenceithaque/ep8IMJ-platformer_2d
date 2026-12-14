@@ -734,8 +734,13 @@ stream = ExtResource("19_4r5pv")
 [node name="hit_5" type="AudioStreamPlayer" parent="." unique_id=537559124]
 stream = ExtResource("20_60mlk")
 
+[node name="reset_attacking" type="Timer" parent="." unique_id=102918035]
+wait_time = 0.15
+one_shot = true
+
 [connection signal="animation_finished" from="sprite" to="." method="_on_sprite_animation_finished"]
 [connection signal="timeout" from="jump_timer" to="." method="_on_jump_timer_timeout"]
 [connection signal="timeout" from="total_jump_timer" to="." method="_on_total_jump_timer_timeout"]
 [connection signal="timeout" from="invincibility_timer" to="." method="_on_invincibility_timer_timeout"]
 [connection signal="timeout" from="attack_animation_reset" to="." method="_on_attack_animation_reset_timeout"]
+[connection signal="timeout" from="reset_attacking" to="." method="_on_reset_attacking_timeout"]

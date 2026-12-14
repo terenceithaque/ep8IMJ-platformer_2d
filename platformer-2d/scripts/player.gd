@@ -327,6 +327,7 @@ func attack():
 		
 		$attack_sound.play()
 		attack_number += 1
+		$reset_attacking.start()
 	
 	else:
 		attacking = false
@@ -491,6 +492,7 @@ func _process(float) -> void:
 		if Input.is_action_just_released("attaque"):
 			attack()
 			
+			
 		if Input.is_action_pressed("lancer_projectile") and coin == max_coin:
 
 			var projectile = PROJECTILE.instantiate()
@@ -563,3 +565,7 @@ func _on_attack_animation_reset_timeout() -> void:
 func _on_invincibility_timer_timeout() -> void:
 	invincible = false
 	$sprite.modulate = Color(1, 1, 1)
+
+
+func _on_reset_attacking_timeout() -> void:
+	attacking = false

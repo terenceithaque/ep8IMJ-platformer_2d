@@ -11,8 +11,8 @@ var can_apple_spawn = true
 
 
 @onready var life_bar = $gui/life_bar
-var max_life = 200.0 # Vie maximale du boss
-var life = 200.0
+var max_life = 1000.0 # Vie maximale du boss
+var life = 1000.0
 
 var beaten = false
 var attacking = false
