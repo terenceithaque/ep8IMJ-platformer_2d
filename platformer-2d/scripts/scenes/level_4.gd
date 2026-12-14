@@ -54,8 +54,14 @@ func _process(delta:float) -> void:
 			$final_boss.set_process(true)
 			$final_boss.set_physics_process(true)
 			$music.stream = load("res://assets/music/final_boss.mp3")
+			$music.finished.connect($music.play)
 			$music.play()
 			final_fight_started = true
+	
+	if has_node("final_boss"):
+		if is_instance_valid($final_boss):
+			if $final_boss.beaten:
+				$final_boss.queue_free()
 		
 	if not $player.paused:
 		if $player.is_out_of_screen():
