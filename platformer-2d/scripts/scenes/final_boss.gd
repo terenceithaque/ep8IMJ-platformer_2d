@@ -110,8 +110,8 @@ func update_direction() -> void: ## Met à jour la direction vers laquelle le bo
 			# Faire apparaître une pomme à droite du boss
 			var apple = APPLE.instantiate()
 			apple.add_to_group("food")
-			get_parent().add_child(apple)
 			add_collision_exception_with(apple)
+			get_parent().add_child(apple)
 			apple.position.x = position.x + 300
 			apple.position.y = position.y
 			can_apple_spawn = false
@@ -126,8 +126,8 @@ func update_direction() -> void: ## Met à jour la direction vers laquelle le bo
 			# Faire apparatre une pomme à gauche du boss
 			var apple = APPLE.instantiate()
 			apple.add_to_group("food")
-			get_parent().add_child(apple)
 			add_collision_exception_with(apple)
+			get_parent().add_child(apple)
 			apple.position.x = position.x - 300
 			apple.position.y = position.y
 			can_apple_spawn = false

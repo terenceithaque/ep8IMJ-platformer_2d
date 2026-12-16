@@ -17,6 +17,7 @@ func _ready() -> void:
 	$player.set_pause(false)
 	
 	$before_final_fight_discussion.maintain_incomplete = true
+	$after_final_fight_discussion.maintain_incomplete = true
 	
 	$final_boss.set_gui_visibility(false) # La barre de vie du boss est cachée tant que le joueur n'entre pas dans l'arène
 	$final_boss.set_physics_process(false)
@@ -71,9 +72,11 @@ func _process(delta:float) -> void:
 			$player.dammage(1)
 			$player.position = $player.latest_ground_position
 		
-		if (not $final_boss.is_physics_processing()) and final_fight_started:
-			$final_boss.set_process(true)
-			$final_boss.set_physics_process(true)
+		if has_node("final_boss"):
+			if is_instance_valid($final_boss):
+				if (not $final_boss.is_physics_processing()) and final_fight_started:
+					$final_boss.set_process(true)
+					$final_boss.set_physics_process(true)
 		
 		for enemy in enemies:
 			if is_instance_valid(enemy):
@@ -109,13 +112,22 @@ func _process(delta:float) -> void:
 						coin.remove_from_group("coins")
 		
 		if final_fight_started and not final_fight_ended:
-			if $final_boss.is_player_colliding() and $player.attacking:
-				$final_boss.dammage($player.attack_dammage)
+			if has_node("final_boss"):
+				if is_instance_valid($final_boss):
+					if $final_boss.is_player_colliding() and $player.attacking:
+						$final_boss.dammage($player.attack_dammage)
 			
 			for projectile in projectiles:
-				if projectile.get_collider_name() == $final_boss.name:
-					$final_boss.dammage(40)
-					projectile.queue_free()
+				
+				if has_node("final_boss"):
+					if is_instance_valid($final_boss):
+						if projectile.get_collider_name() == $final_boss.name:
+							$final_boss.dammage(40)
+							projectile.queue_free()
+		
+		elif final_fight_ended:
+			$after_final_fight_discussion.maintain_incomplete = false
+			$after_final_fight_discussion.add_dialog("Princesse Cheap", "Merci " + Global.player_name + " !")
 	
 	
 	
