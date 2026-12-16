@@ -4,6 +4,7 @@ const SAVE = preload("res://scripts/save.gd")
 @onready var save_script = SAVE.new()
 
 var before_final_fight_discussion_started = false
+var after_final_fight_discussion_started = false
 var final_fight_started = false
 var final_fight_ended = false
 
@@ -39,8 +40,8 @@ func _process(delta:float) -> void:
 	var coins = get_tree().get_nodes_in_group("coins")
 	
 	# Projectiles lancés par le joueur
-	var projectiles = $player.get_active_projectiles() 
-	
+	var projectiles = $player.get_active_projectiles()
+		
 	if has_node("intro_text"):
 		if is_instance_valid($intro_text):
 			if $intro_text.completed:
@@ -126,9 +127,14 @@ func _process(delta:float) -> void:
 							projectile.queue_free()
 		
 		elif final_fight_ended:
-			$after_final_fight_discussion.maintain_incomplete = false
-			$after_final_fight_discussion.add_dialog("Princesse Cheap", "Merci " + Global.player_name + " !")
-	
+			
+			if not after_final_fight_discussion_started:
+				
+				$after_final_fight_discussion.add_dialog("Princesse Cheap", "Merci " + Global.player_name + " !")
+				$after_final_fight_discussion.add_dialog("Princesse Cheap", "Tu as éradiqué une menace qui planait sur le royaume.")
+				print("Discussion après combat final terminée : ", $after_final_fight_discussion.completed)
+				$after_final_fight_discussion.maintain_incomplete = false
+				after_final_fight_discussion_started = true
 	
 	
 	else:
