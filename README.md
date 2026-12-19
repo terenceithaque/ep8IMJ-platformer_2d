@@ -115,6 +115,7 @@ terenceithaque
 
 -- Création des assets --
 Ben Dunkle (police de caractères "Isometra Regular", Google Fonts)
+mattz_21 (sprite du joueur, itch.io)
 Human Antagonist (musique de niveau, OpenGameArt.org)
 Snabisch (musique de niveau, OpenGameArt.org)
 Metthew Pablo (musique de niveau, OpenGameArt.org)
