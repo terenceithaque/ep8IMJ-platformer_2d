@@ -33,6 +33,7 @@ func set_speaker_name(speaker_name:String="Personnage") -> void: ## Définit le 
 	
 	#print("Nom du personnage parlant : ", speaker_name)
 	speaker = speaker_name
+	print("Personnage du dialogue : ", speaker)
 	dialog_head_label.push_paragraph(HORIZONTAL_ALIGNMENT_LEFT)
 	
 	var displayed_name = "[b]" + speaker + "[/b]\n"

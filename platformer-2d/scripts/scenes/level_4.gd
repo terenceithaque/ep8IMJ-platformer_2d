@@ -61,6 +61,9 @@ func _process(delta:float) -> void:
 			$music.play()
 			final_fight_started = true
 	
+	if $after_final_fight_discussion.completed:
+		get_tree().change_scene_to_file("res://scenes/end_credits.tscn")
+	
 	
 	if has_node("final_boss"):
 		if is_instance_valid($final_boss):
@@ -129,11 +132,16 @@ func _process(delta:float) -> void:
 		elif final_fight_ended:
 			
 			if not after_final_fight_discussion_started:
-				
-				$after_final_fight_discussion.add_dialog("Princesse Cheap", "Merci " + Global.player_name + " !")
-				$after_final_fight_discussion.add_dialog("Princesse Cheap", "Tu as éradiqué une menace qui planait sur le royaume.")
-				print("Discussion après combat final terminée : ", $after_final_fight_discussion.completed)
 				$after_final_fight_discussion.maintain_incomplete = false
+				
+				$princess.position.x -= 100 # La princesse sort de sa cellule
+				$after_final_fight_discussion.add_dialog("Princesse Cheap", 
+				"Merci " + Global.player_name + " !")
+				$after_final_fight_discussion.add_dialog("Princesse Cheap", "Tu as éradiqué une menace qui planait sur le royaume.")
+				$after_final_fight_discussion.add_dialog("Princesse Cheap", 
+				"Tu mérites d'être promu pour tes actes de bravoure dignes des plus grands samuraïs de l'époque contemporaine. Je vais demander à mon père d'organiser la cérémonie dès ce soir. Bien joué, mon héros !")
+				
+				print("Discussion après combat final terminée : ", $after_final_fight_discussion.completed)
 				after_final_fight_discussion_started = true
 	
 	

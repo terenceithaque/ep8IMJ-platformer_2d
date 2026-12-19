@@ -10,17 +10,19 @@ func add_dialog(dialog_speaker:String, dialog_text:String) -> void: ## Crée une
 	var dialog = DIALOG.instantiate()
 	dialog.connect("ready", func():dialog.set_speaker_name(dialog_speaker))
 	dialog.dialog_text = dialog_text
+	print("Texte du dialogue : ", dialog.dialog_text)
 	add_child(dialog)
 	dialog.add_to_group("dialogs")
 
 func display_current_dialog() -> void: ## Affiche le dialogue actuel en masquant les autres
 	var dialogs = get_tree().get_nodes_in_group("dialogs")
 	
+	
 	for i in range(len(dialogs)):
 		var dialog = dialogs[i]
 		var dialog_panel = dialog.get_node("CanvasLayer/dialog")
-		
 		if i == current_dialog_index:
+			print(i, " est l'indice du dialogue courant")
 			if not dialog_panel.visible and not dialog.next_button_clicked:
 				dialog_panel.visible = true
 		
@@ -53,7 +55,8 @@ func _process(delta: float) -> void:
 	
 	if len(dialogs) > 0:
 		var current_dialog = dialogs[current_dialog_index]
-		
+		print("Dialogue courant : ", current_dialog)
+		print("Dialogue complété : ", current_dialog.writting_completed)
 		if not current_dialog.writting_enabled:
 			current_dialog.writting_enabled = true
 		
@@ -65,6 +68,6 @@ func _process(delta: float) -> void:
 			
 			elif maintain_incomplete:
 				completed = false
-				
+			
 			else:
 				completed = true
